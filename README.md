@@ -50,5 +50,4 @@ js/gen/   generadores de preguntas (puros, con pruebas)
 js/ui/    pantallas y ejercicios
 tools/    inventario, validador y verificador
 tests/    pruebas con node:test
-docs/     spec y plan de implementación
 ```
