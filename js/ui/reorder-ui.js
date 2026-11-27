@@ -72,7 +72,7 @@
         target.classList.add(ok ? 'right' : 'wrong');
         chips.forEach((c) => { c.disabled = true; });
         btn.disabled = true;
-        onAnswer(ok);
+        onAnswer(ok, built.join(' '));
       }
 
       el.append(

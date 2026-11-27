@@ -1,7 +1,7 @@
 (function (root) {
   const FCE = (root.FCE = root.FCE || {});
   const { h } = FCE.dom;
-  const KEY = 'fce.lastResult';
+  const KEY = 'fce.lastResult.v2';
   const PASS = 60; // Cambridge First pass mark, in %
 
   // The last attempt survives a reload of #/results. The questions themselves cannot be rebuilt,
@@ -23,7 +23,7 @@
       const log = params.log || [];
       data = {
         summary: params.summary,
-        rows: log.map(({ q, ok }) => ({ ok, text: q.explain || q.prompt || '' })),
+        rows: log.map(({ q, ok, given }) => FCE.feedback.build(q, ok, given)),
         exam: !!params.exam,
       };
       remember(data);
@@ -55,8 +55,7 @@
     const review = h('section', { class: 'card stack' },
       h('h2', { class: 'title-l' }, 'Question by question'),
       data.rows.length
-        ? h('ul', { class: 'review' }, data.rows.map((r) =>
-            h('li', { class: r.ok ? 'ok' : 'bad' }, h('span', { class: 'mark', 'aria-label': r.ok ? 'Right' : 'Wrong' }, r.ok ? '✓' : '✕'), h('span', { class: 'line' }, r.text))))
+        ? h('div', { class: 'review-cards' }, data.rows.map((view) => FCE.ui.feedback(view)))
         : h('p', { class: 'muted' }, 'No details are available for this attempt.'));
 
     el.append(

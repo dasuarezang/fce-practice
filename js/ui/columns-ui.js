@@ -88,7 +88,7 @@
         });
         chips.forEach((c) => { c.disabled = true; });
         btn.disabled = true;
-        onAnswer(ok);
+        onAnswer(ok, slots.map((s) => (s.querySelector('.chip') || {}).textContent || '—').join(' → '));
       }
 
       el.append(

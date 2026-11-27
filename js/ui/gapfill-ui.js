@@ -11,11 +11,11 @@
       const optionBtns = [];
       let locked = false;
 
-      function finish(ok) {
+      function finish(ok, given) {
         locked = true;
         inputs.forEach((i) => { i.disabled = true; i.classList.add(ok ? 'right' : 'wrong'); });
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        onAnswer(ok);
+        onAnswer(ok, given);
       }
 
       if (q.options) {
@@ -33,7 +33,7 @@
               const ok = FCE.gen.matches(q, o);
               optionBtns.forEach((x) => { x.disabled = true; if (FCE.gen.matches(q, x.dataset.option)) x.classList.add('right'); });
               if (!ok) b.classList.add('wrong');
-              finish(ok);
+              finish(ok, o);
             },
           }, o);
           optionBtns.push(b);
@@ -64,7 +64,7 @@
         if (inputs.some((i) => !i.value.trim())) { inputs.find((i) => !i.value.trim()).focus(); return; }
         const value = inputs.map((i) => i.value.trim()).join(', ');
         btn.disabled = true;
-        finish(FCE.gen.matches(q, value));
+        finish(FCE.gen.matches(q, value), value);
       }
     },
   };

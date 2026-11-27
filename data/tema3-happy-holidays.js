@@ -5,7 +5,24 @@
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   // signo: affirmative (pos), negative (neg) or question (q), from the end of the key
-  const F = (key, fuente, proposito, formula, ejemplo, hueco) => ({ id: 't3-form-' + key, signo: key.split('-')[1], proposito, formula, ejemplo, hueco, fuente });
+  const F = (key, fuente, proposito, formula, ejemplo, hueco) => ({ id: 't3-form-' + key, signo: key.split('-')[1], proposito, formula, ejemplo, hueco, fuente, porque: porque['t3-form-' + key] });
+  // Why the notes' example takes that tense: "@<index of the use> clue".
+  const porque = {
+    't3-form-ps-pos': "@0 “last year” is a finished time.",
+    't3-form-ps-neg': "@0 “last year” is a finished time.",
+    't3-form-ps-q': "@0 “last year” is a finished time.",
+    't3-form-pc-pos': "@0 “at 8pm” is a specific moment: dinner was in progress.",
+    't3-form-pc-neg': "@0 “at 8pm” is a specific moment in the past.",
+    't3-form-pc-q': "@0 “at 8pm” is a specific moment in the past.",
+    't3-form-ut-pos': "@ “every Saturday” was a habit that is no longer true.",
+    't3-form-ut-neg': "@ A past habit. After “didn't” it is “use”, without -d.",
+    't3-form-pp-pos': "@0 Completed before another past moment.",
+    't3-form-pp-neg': "@0 Not completed before another past moment.",
+    't3-form-pp-q': "@0 It asks if it was completed before another past moment.",
+    't3-form-ppc-pos': "@0 It focuses on how long, up to another past moment.",
+    't3-form-ppc-neg': "@0 It focuses on the activity up to another past moment.",
+    't3-form-ppc-q': "@0 It asks about the activity up to another past moment.",
+  };
   const formas = [
     F('ps-pos', 1, 'Past Simple: affirmative', 'regular verb-ed / irregular verb',
       'I visited London last year.', 'I {{visited}} (visit) London last year.'),

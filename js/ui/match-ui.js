@@ -146,7 +146,7 @@
         for (const l of q.left) verdict.set(l.id, links.get(l.id) === q.pairs[l.id]);
         for (const [id, card] of leftCards) card.classList.add(verdict.get(id) ? 'is-ok' : 'is-bad');
         paint();
-        onAnswer([...verdict.values()].every(Boolean));
+        onAnswer([...verdict.values()].every(Boolean), Object.fromEntries(links));
       }
 
       let ro = null;

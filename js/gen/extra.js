@@ -6,9 +6,17 @@
   //   "I {{was sleeping}} (sleep) when it rang.|slept|had slept"
   // {{answer}} is the gap ("a/b" = both right; there may be two gaps), "|" separates wrong options,
   // a leading "*" means multiple choice only (it cannot be typed without seeing the options).
+  // A last part "@2 clue" says why: use (or rule point) number 2, shown after answering. "@ clue" has no number.
+  gen.parseWhy = function (part) {
+    const m = String(part || '').match(/^@(\d*)\s*(.*)$/);
+    return m ? { use: m[1] === '' ? null : Number(m[1]), clue: m[2] } : null;
+  };
+
   gen.parseExtra = function (line) {
     const choiceOnly = line[0] === '*';
-    const [sentence, ...wrong] = (choiceOnly ? line.slice(1) : line).split('|');
+    const [sentence, ...rest] = (choiceOnly ? line.slice(1) : line).split('|');
+    const wrong = rest.filter((part) => part[0] !== '@');
+    const why = gen.parseWhy(rest.find((part) => part[0] === '@'));
     const gaps = [];
     const text = sentence.replace(/\{\{(.+?)\}\}/g, (_, g) => {
       gaps.push(g.split('/'));
@@ -24,6 +32,7 @@
       answers: combos.map((c) => c.join(', ')),
       wrong,
       choiceOnly,
+      why,
     };
   };
 

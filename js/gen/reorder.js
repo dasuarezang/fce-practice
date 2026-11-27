@@ -17,7 +17,7 @@
       if (section.tipo !== 'estructura' && !(section.tipo === 'regla' && it.ejemplo)) continue;
       if (!it.ejemplo || it.ejemplo.includes('…')) continue; // never build exercises on illegible text
       // One sentence per item, in rotation between the notes' example and the extra ones.
-      const sentences = [gen.firstSentence(it.ejemplo), ...((FCE.extraReorder || {})[it.id] || [])];
+      const sentences = [gen.firstSentence(it.ejemplo), ...((FCE.extraReorder || {})[it.id] || []).map((s) => s.split('|')[0])];
       const variants = sentences.map((sentence, i) => ({
         vid: `${it.id}:r${i}`,
         make: () => {

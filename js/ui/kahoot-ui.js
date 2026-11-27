@@ -20,7 +20,7 @@
           else if (idx === i) { t.classList.add('wrong'); t.querySelector('.tile-mark').textContent = '✗'; }
           else t.classList.add('dim');
         });
-        onAnswer(i === q.answer);
+        onAnswer(i === q.answer, q.options[i]);
       }
 
       function onKey(e) {

@@ -168,6 +168,6 @@ test('no item runs short: several different questions for every item and exercis
 test('extra reorder sentences belong to existing items', () => {
   for (const [id, list] of Object.entries(FCE.extraReorder)) {
     assert.ok(byId(id), id);
-    for (const s of list) assert.ok(/^[A-Z].*[.?]$/.test(s), s);
+    for (const s of list) assert.ok(/^[A-Z].*[.?]$/.test(s.split('|')[0]), s);
   }
 });
