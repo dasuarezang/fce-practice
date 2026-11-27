@@ -1,19 +1,23 @@
 (function (root) {
   const FCE = (root.FCE = root.FCE || {});
-  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder'];
+  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder', 'columns'];
 
   function itemsOf(sectionIds) {
     const wanted = new Set(sectionIds);
     return FCE.gen.allEntries().filter((e) => wanted.has(e.section.id));
   }
 
-  function generate(kind, entries, rng) {
-    return FCE.gen[kind](entries, FCE.gen.allEntries(), rng);
+  function generate(kind, entries, rng, used) {
+    const pool = FCE.gen.allEntries();
+    if (kind === 'match') return FCE.gen.match(entries, pool, rng, undefined, used);
+    return FCE.gen[kind](entries, pool, rng, used);
   }
 
   // Kinds an item can really produce: its tipo's kinds, plus gap-fill / reorder for rules whose
   // example sentence is complete (a rule without an example only supports kahoot and match).
   function kindsOf(e) {
+    // soloFrases: the notes' points are theory only; it is practised with sentences.
+    if (e.section.soloFrases) return ['kahoot', 'gapfill'];
     const kinds = FCE.gen.SUPPORT[e.section.tipo].slice();
     if (e.section.tipo === 'regla') {
       if (e.item.hueco) kinds.push('gapfill');
@@ -67,9 +71,9 @@
     if (!entries.length) return [];
     let questions = [];
     if (opts.kind === 'mixto') {
-      for (const [kind, es] of assignMixed(entries, rng)) if (es.length) questions.push(...generate(kind, es, rng));
+      for (const [kind, es] of assignMixed(entries, rng)) if (es.length) questions.push(...generate(kind, es, rng, opts.used));
     } else {
-      questions = generate(opts.kind, entries, rng);
+      questions = generate(opts.kind, entries, rng, opts.used);
     }
     questions = rng.shuffle(questions);
     return opts.length === 'all' || !opts.length ? questions : questions.slice(0, opts.length);

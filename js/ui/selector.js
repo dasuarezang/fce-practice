@@ -7,7 +7,7 @@
     ['gramatica', 'Grammar'],
     ['expressions', 'Expressions'],
   ];
-  const KIND_LABELS = { mixto: 'Mixed', kahoot: 'Kahoot', match: 'Match', gapfill: 'Gap-fill', reorder: 'Reorder' };
+  const KIND_LABELS = { mixto: 'Mixed', kahoot: 'Kahoot', match: 'Match', gapfill: 'Gap-fill', reorder: 'Reorder', columns: 'Verb forms' };
   const LENGTHS = [[10, '10'], [20, '20'], ['all', 'All']];
 
   // Selector: subtopic tiles on the left, a sticky "Your practice" panel on the right (bottom bar on phones).
@@ -62,7 +62,12 @@
       const available = selected.size ? FCE.practice.kindsFor([...selected]) : [];
       if (kind !== 'mixto' && !available.includes(kind)) kind = 'mixto';
       kindBox.replaceChildren(
-        ...Object.keys(KIND_LABELS).map((k) => {
+        // The irregular verbs have their own exercise: offer only what applies to the selection.
+        ...Object.keys(KIND_LABELS).filter((k) => {
+          if (k === 'mixto') return true;
+          if (k === 'columns') return available.includes(k);
+          return !(available.length === 1 && available[0] === 'columns');
+        }).map((k) => {
           const enabled = k === 'mixto' ? available.length > 0 : available.includes(k);
           return h('button', {
             class: 'pill' + (k === kind ? ' on' : ''), type: 'button', 'data-kind': k, 'aria-pressed': String(k === kind),
@@ -87,7 +92,7 @@
     }
 
     function start() {
-      const questions = FCE.practice.build({ sectionIds: [...selected], kind, length });
+      const questions = FCE.practice.build({ sectionIds: [...selected], kind, length, used: FCE.progress.used });
       if (!questions.length) {
         message.textContent = 'This selection has no questions of that type. Try another type.';
         return;

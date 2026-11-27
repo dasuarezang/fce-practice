@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 require('../js/rng.js');
 require('../data/index.js');
-for (const f of ['index', 'kahoot', 'gapfill', 'match', 'reorder']) require(`../js/gen/${f}.js`);
+for (const f of ['index', 'extra', 'columns', 'kahoot', 'gapfill', 'match', 'reorder']) require(`../js/gen/${f}.js`);
 require('../js/practice.js');
 
 const FCE = globalThis.FCE;
@@ -23,15 +23,15 @@ test('build length 10 on all sections gives ≤ 10', () => {
   assert.ok(qs.length > 0 && qs.length <= 10);
 });
 
-test('mixto over all sections uses all four kinds', () => {
+test('mixto over all sections uses all five kinds', () => {
   const kinds = new Set(FCE.practice.build({ sectionIds: ALL, kind: 'mixto', length: 'all', seed: 1 }).map((q) => q.kind));
-  assert.deepStrictEqual([...kinds].sort(), ['gapfill', 'kahoot', 'match', 'reorder']);
+  assert.deepStrictEqual([...kinds].sort(), ['columns', 'gapfill', 'kahoot', 'match', 'reorder']);
 });
 
 test('mixto covers every selected item at least once', () => {
   const qs = FCE.practice.build({ sectionIds: ALL, kind: 'mixto', length: 'all', seed: 4 });
   const seen = new Set(qs.flatMap((q) => q.itemIds));
-  assert.strictEqual(seen.size, 99);
+  assert.strictEqual(seen.size, 256);
 });
 
 test('a kind a section does not support skips that section', () => {
@@ -55,15 +55,15 @@ test('same seed gives the same build', () => {
   assert.deepStrictEqual(a, b);
 });
 
-test('mixto can form a match group in 2-item regla sections (it used to always fall back to kahoot)', () => {
-  let sawMatch = false;
+test('Present Perfect is never asked by description, only with sentences', () => {
   for (let seed = 1; seed <= 40; seed++) {
-    const qs = FCE.practice.build({ sectionIds: ['t1-present-perfect'], kind: 'mixto', length: 'all', seed });
-    const covered = new Set(qs.flatMap((q) => q.itemIds));
-    assert.strictEqual(covered.size, 2, 'both items stay covered');
-    if (qs.some((q) => q.kind === 'match')) sawMatch = true;
+    for (const kind of ['mixto', 'kahoot', 'match']) {
+      for (const q of FCE.practice.build({ sectionIds: ['t1-present-perfect'], kind, length: 'all', seed })) {
+        assert.ok(q.kind === 'kahoot' || q.kind === 'gapfill', q.kind);
+        assert.ok((q.prompt || q.text).includes('___'), q.prompt || q.text);
+      }
+    }
   }
-  assert.ok(sawMatch);
 });
 
 test('mixto can use gap-fill and reorder on the -ed/-ing rules now that their examples are complete', () => {

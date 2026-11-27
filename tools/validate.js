@@ -6,6 +6,7 @@ const REQUIRED = {
   tabla: ['base', 'comparativo', 'superlativo'],
   regla: ['titulo', 'formula', 'puntos'],
   estructura: ['proposito', 'formula', 'ejemplo', 'hueco'],
+  verbos: ['base', 'past', 'participle'],
 };
 
 function empty(v) {
@@ -42,8 +43,9 @@ function validate(temas, inventory) {
         seenIds.add(item.id);
         if (empty(item.fuente)) errors.push(`item ${item.id}: missing fuente`);
         for (const f of fields) if (empty(item[f])) errors.push(`item ${item.id}: missing ${f}`);
-        if (sec.tipo === 'colocaciones' && !empty(item.verbo) && !['do', 'make'].includes(item.verbo)) {
-          errors.push(`item ${item.id}: verbo must be do or make, got "${item.verbo}"`);
+        const allowed = sec.opciones || ['do', 'make'];
+        if (sec.tipo === 'colocaciones' && !empty(item.verbo) && !allowed.includes(item.verbo)) {
+          errors.push(`item ${item.id}: verbo must be ${allowed.join(' or ')}, got "${item.verbo}"`);
         }
         if (!empty(item.revisar)) warnings.push(`item ${item.id}: revisar — ${item.revisar}`);
       }

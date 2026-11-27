@@ -66,12 +66,13 @@
     return traps.filter((t, i) => t && !right.has(t) && traps.indexOf(t) === i);
   };
 
-  function build(entry, pool, rng) {
+  // The questions built from the notes themselves; "way" picks one of the ways of asking.
+  function fromNotes(entry, pool, rng, way) {
     const it = entry.item;
     switch (entry.section.tipo) {
       case 'pares': {
         const explain = `${it.termino} = ${it.definicion}`;
-        if (rng.next() < 0.5) {
+        if (way === 0) {
           return assemble(entry, rng, `What does “${it.termino}” mean?`, it.definicion,
             candidates(entry, pool, (i) => i.definicion, (i) => i.termino), explain, true);
         }
@@ -79,17 +80,21 @@
           candidates(entry, pool, (i) => i.termino, (i) => i.termino), explain, true);
       }
       case 'antonimos':
-        return assemble(entry, rng, `What is the opposite of “${it.positivo}”?`, it.negativo,
-          candidates(entry, pool, (i) => i.negativo, (i) => i.positivo), `${it.positivo} ↔ ${it.negativo}`, true);
+        if (way === 0) {
+          return assemble(entry, rng, `What is the opposite of “${it.positivo}”?`, it.negativo,
+            candidates(entry, pool, (i) => i.negativo, (i) => i.positivo), `${it.positivo} ↔ ${it.negativo}`, true);
+        }
+        return assemble(entry, rng, `“${it.negativo}” is the opposite of…`, it.positivo,
+          candidates(entry, pool, (i) => i.positivo, (i) => i.positivo), `${it.positivo} ↔ ${it.negativo}`, true);
       case 'colocaciones': {
-        const options = ['do', 'make'];
+        const options = (entry.section.opciones || ['do', 'make']).slice();
         return {
           kind: 'kahoot', itemIds: [it.id], prompt: `___ ${it.resto}`, options,
           answer: options.indexOf(it.verbo), explain: `${it.verbo} ${it.resto}`,
         };
       }
       case 'tabla': {
-        const comp = rng.next() < 0.5;
+        const comp = way === 0;
         const field = comp ? 'comparativo' : 'superlativo';
         const groups = candidates(entry, pool, (i) => i[field], (i) => i.base);
         // Traps first, so the answer cannot be found by logic alone: the other degree of the same
@@ -99,12 +104,12 @@
           groups, `${it.base} → ${it.comparativo} → ${it.superlativo}`);
       }
       case 'regla': {
-        const punto = rng.pick(it.puntos, 1)[0];
+        const punto = it.puntos[way];
         return assemble(entry, rng, `Which one does this describe: “${punto}”?`, it.titulo,
           candidates(entry, pool, (i) => i.titulo, (i) => i.id, true), `${it.titulo}: ${it.formula}`);
       }
       case 'estructura':
-        if (rng.next() < 0.5) {
+        if (way === 0) {
           // By purpose: same-purpose formulas are excluded from the options, so only one fits.
           return assemble(entry, rng, `Which structure fits: “${it.proposito}”?`, it.formula,
             candidates(entry, pool, (i) => i.formula, (i) => i.proposito), `${it.proposito}: ${it.formula}`);
@@ -116,7 +121,44 @@
     }
   }
 
-  gen.kahoot = function (entries, pool, rng) {
-    return entries.map((e) => build(e, pool, rng)).filter(Boolean);
+  // Complete-the-sentence questions from the extra bank.
+  function fromExtra(entry, pool, rng) {
+    const it = entry.item;
+    const section = entry.section;
+    const out = [];
+    gen.extraOf(it).forEach((x, i) => {
+      out.push({
+        vid: `${it.id}:e${i}`,
+        make: () => {
+          const answer = x.answers[0];
+          let wrong = x.wrong;
+          if (!wrong.length && section.tipo === 'colocaciones') wrong = section.opciones.filter((o) => o !== answer);
+          const field = section.tipo === 'antonimos' ? 'negativo' : 'termino';
+          const groups = wrong.length
+            ? [wrong.map((text) => ({ text }))]
+            : candidates(entry, pool, (o) => o[field], (o) => o.id, true);
+          // The positive form is the tempting mistake for its own opposite.
+          if (!x.wrong.length && section.tipo === 'antonimos') groups.unshift([{ text: it.positivo }]);
+          return assemble(entry, rng, x.text, answer, groups, `${x.full}\n${gen.summary(entry)}`);
+        },
+      });
+    });
+    return out;
+  }
+
+  const WAYS = { pares: 2, antonimos: 2, colocaciones: 1, tabla: 2, estructura: 2 };
+
+  gen.kahoot = function (entries, pool, rng, used) {
+    const out = [];
+    for (const entry of entries) {
+      const tipo = entry.section.tipo;
+      const n = entry.section.soloFrases ? 0 : tipo === 'regla' ? entry.item.puntos.length : WAYS[tipo] || 0;
+      const variants = [];
+      for (let way = 0; way < n; way++) variants.push({ vid: `${entry.item.id}:n${way}`, make: () => fromNotes(entry, pool, rng, way) });
+      variants.push(...fromExtra(entry, pool, rng));
+      if (!variants.length) continue;
+      out.push(...gen.pickVariants(variants, 1, rng, used));
+    }
+    return out;
   };
 })(globalThis);

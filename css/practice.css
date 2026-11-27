@@ -157,3 +157,14 @@
 .flash-text { font-size: clamp(26px, 6vw, 40px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; overflow-wrap: anywhere; }
 .flash-actions { justify-content: center; margin-top: 18px; }
 .flash-actions .btn { min-width: 150px; }
+
+/* Verb forms: three columns */
+.col-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.col-head { font-size: 13px; font-weight: 700; text-align: center; color: var(--muted); min-height: 2.6em; display: flex; align-items: flex-end; justify-content: center; }
+.col-slot { min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 18px; border: 2px dashed var(--line); background: var(--glass-bg); box-shadow: var(--glass-edge); }
+.col-slot.right { border: 2px solid var(--ok); background: var(--ok-bg); }
+.col-slot.wrong { border: 2px solid var(--bad); background: var(--bad-bg); }
+.col-slot .chip { max-width: 100%; overflow-wrap: anywhere; padding: 9px 8px; }
+
+@media (max-width: 420px) { .col-slot .chip { font-size: 15px; padding: 9px 5px; } .col-slot { padding: 8px 2px; } }

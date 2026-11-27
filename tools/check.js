@@ -3,7 +3,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 require(path.join(root, 'js/rng.js'));
 require(path.join(root, 'data/index.js'));
-for (const f of ['index', 'kahoot', 'gapfill', 'match', 'reorder']) require(path.join(root, 'js/gen', f + '.js'));
+for (const f of ['index', 'extra', 'kahoot', 'gapfill', 'match', 'reorder', 'columns']) require(path.join(root, 'js/gen', f + '.js'));
 require(path.join(root, 'js/practice.js'));
 require(path.join(root, 'js/theory.js'));
 const { validate } = require('./validate.js');
@@ -32,7 +32,8 @@ function check(opts) {
         count++;
         if (!html.includes(`data-item-id="${item.id}"`)) errors.push(`item ${item.id}: missing from theory output`);
         const kinds = kindsByItem.get(item.id) || new Set();
-        if (kinds.size < 2) errors.push(`item ${item.id}: only ${kinds.size} exercise kind(s) (${[...kinds].join(', ') || 'none'}), need at least 2`);
+        // The irregular verbs have one exercise on purpose.
+        if (kinds.size < (section.tipo === 'verbos' ? 1 : 2)) errors.push(`item ${item.id}: only ${kinds.size} exercise kind(s) (${[...kinds].join(', ') || 'none'}), need at least 2`);
       }
     }
   }

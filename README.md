@@ -3,6 +3,8 @@
 Web para estudiar el temario de inglés del FCE (Cambridge First) con los apuntes de clase. Sin build ni dependencias: HTML, CSS y JavaScript puro.
 
 - Elige temas y subtemas, y practica con ejercicios tipo Kahoot, relacionar con flechas, rellenar huecos y ordenar palabras.
+- Tema 0 (Basics): los 102 verbos irregulares, con un ejercicio por verbo para colocar sus tres formas en columnas.
+- Además de los apuntes hay frases de práctica propias (`data/extra-*.js`) que rotan para no repetir siempre la misma pregunta. No salen en la teoría.
 - Consulta la teoría (tus apuntes en limpio) y la pantalla de **Cobertura** para ver qué has practicado.
 - El progreso se guarda solo en tu navegador (`localStorage`). En **My progress** puedes ver el dominio por subtema, hacer copia (archivo o código corto), importarla en otro dispositivo (se fusiona, no borra) y reiniciar.
 - **Practise my weak items**: mezcla lo que sigues fallando (fallado y no acertado dos veces seguidas después). Un test a medias se puede retomar desde la portada.
@@ -31,7 +33,7 @@ npm run check     # verifica que NADA de los apuntes se salta
 
 ## Ampliar el temario
 
-1. Copia `data/tema2-leisure-pleasure.js` a `data/temaN-nombre.js` y rellena sus secciones con los tipos existentes (`pares`, `antonimos`, `colocaciones`, `tabla`, `regla`, `estructura`). Cada ítem lleva un `id` estable y `fuente` (página).
+1. Copia `data/tema2-leisure-pleasure.js` a `data/temaN-nombre.js` y rellena sus secciones con los tipos existentes (`pares`, `antonimos`, `colocaciones`, `tabla`, `regla`, `estructura`, `verbos`). Cada ítem lleva un `id` estable y `fuente` (página).
 2. Regístralo en `data/index.js` (para Node) y en `index.html` (para el navegador), en el mismo orden.
 3. Añade sus secciones y totales a `tools/inventory.js`.
 4. Ejecuta `npm test && npm run check`.

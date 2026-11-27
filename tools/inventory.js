@@ -1,5 +1,6 @@
 // Item totals per section: the closed inventory of the notes (spec §8).
 module.exports = {
+  't0-irregular-verbs': 102,
   't1-phrasal': 6,
   't1-adjetivos': 20,
   't1-antonimos': 8,
@@ -10,4 +11,11 @@ module.exports = {
   't2-comparativos': 8,
   't2-irregulares': 5,
   't2-expressions': 11,
+  't3-past-simple': 3,
+  't3-past-continuous': 3,
+  't3-used-to-forms': 2,
+  't3-used-to': 3,
+  't3-prepositions': 38,
+  't3-past-perfect': 3,
+  't3-past-perfect-continuous': 3,
 };

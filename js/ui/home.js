@@ -2,7 +2,7 @@
   const FCE = (root.FCE = root.FCE || {});
   const { h } = FCE.dom;
 
-  const ACCENT = { t1: 'var(--t1)', t2: 'var(--t2)' };
+  const ACCENT = { t0: 'var(--t0)', t1: 'var(--t1)', t2: 'var(--t2)', t3: 'var(--t3)' };
 
   function counts(tema) {
     const items = tema.secciones.flatMap((s) => s.items);
@@ -50,7 +50,7 @@
       ? h('button', {
           class: 'btn secondary weak-btn', type: 'button', 'data-weak': String(weak.length),
           onclick: () => {
-            const questions = FCE.practice.build({ itemIds: weak, kind: 'mixto', length: 20 });
+            const questions = FCE.practice.build({ itemIds: weak, kind: 'mixto', length: 20, used: FCE.progress.used });
             if (questions.length) FCE.app.go('practice', { questions });
           },
         }, `Practise my weak items (${weak.length})`)
@@ -61,7 +61,7 @@
         h('button', { class: 'choice card', type: 'button', 'data-go': 'theory', onclick: () => FCE.app.go('theory') },
           h('span', { class: 'choice-kicker' }, 'Read'),
           h('span', { class: 'choice-title' }, 'Theory'),
-          h('span', { class: 'muted' }, 'All your notes in one page, unit by unit.'),
+          h('span', { class: 'muted' }, 'Your notes, one unit at a time.'),
           h('span', { class: 'choice-go', 'aria-hidden': 'true' }, '→')),
         h('div', { class: 'choice card stack', 'data-go': 'practice' },
           h('button', { class: 'choice-main', type: 'button', onclick: () => FCE.app.go('selector') },

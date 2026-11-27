@@ -2,6 +2,7 @@
   const FCE = (root.FCE = root.FCE || {});
   const KEY = 'fce.progress.v1';
   const WEAK_RUN = 2;
+  const USED_KEY = 'fce.used.v1';
 
   function defaultStorage() {
     try {
@@ -116,11 +117,37 @@
       } catch (e) { return null; }
     }
 
-    function reset() {
-      save({});
+    // How often each way of asking has been shown, so practice rotates through them.
+    let usedMemory = null;
+    function loadUsed() {
+      if (usedMemory) return usedMemory;
+      usedMemory = {};
+      try {
+        const parsed = JSON.parse(st.getItem(USED_KEY));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) usedMemory = parsed;
+      } catch (e) { /* no storage or bad data: start counting again */ }
+      return usedMemory;
+    }
+    function saveUsed() {
+      try { st.setItem(USED_KEY, JSON.stringify(usedMemory)); } catch (e) { /* kept in memory only */ }
+    }
+    function used(vid) {
+      return loadUsed()[vid] | 0;
+    }
+    function markUsed(vids) {
+      if (!vids || !vids.length) return;
+      const u = loadUsed();
+      for (const v of vids) u[v] = (u[v] | 0) + 1;
+      saveUsed();
     }
 
-    return { record, stats, failedIds, weakIds, exportData, importData, toCode, fromCode, reset };
+    function reset() {
+      save({});
+      usedMemory = {};
+      saveUsed();
+    }
+
+    return { used, markUsed, record, stats, failedIds, weakIds, exportData, importData, toCode, fromCode, reset };
   }
 
   FCE.store = { create };

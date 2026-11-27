@@ -3,15 +3,17 @@ const assert = require('node:assert');
 require('../js/rng.js');
 require('../data/index.js');
 require('../js/gen/index.js');
+require('../js/gen/extra.js');
 require('../js/gen/kahoot.js');
 
 const FCE = globalThis.FCE;
+FCE.extra = {}; // these tests are about the questions built from the notes
 const all = () => FCE.gen.allEntries();
 const ofSection = (id) => all().filter((e) => e.section.id === id);
 const pool = (tipo) => all().filter((e) => e.section.tipo === tipo);
 
 test('allEntries flattens every item with its section', () => {
-  assert.strictEqual(all().length, 99);
+  assert.strictEqual(all().length, 256);
   assert.ok(all().every((e) => e.item && e.section && e.section.items.includes(e.item)));
 });
 
@@ -67,7 +69,7 @@ test('colocaciones kahoot has exactly options ["do","make"] and the right answer
 });
 
 test('antonimos, tabla, regla and estructura questions have a correct answer in options', () => {
-  for (const id of ['t1-antonimos', 't2-comparativos', 't2-irregulares', 't1-present-perfect', 't2-ed-ing', 't2-expressions']) {
+  for (const id of ['t1-antonimos', 't2-comparativos', 't2-irregulares', 't2-ed-ing', 't2-expressions']) {
     const entries = ofSection(id);
     const qs = FCE.gen.kahoot(entries, pool(entries[0].section.tipo), FCE.rng.make(9));
     assert.strictEqual(qs.length, entries.length, id);
@@ -94,7 +96,8 @@ test('same seed gives same questions', () => {
 });
 
 test('SUPPORT lists at least two kinds for every tipo', () => {
-  for (const [tipo, kinds] of Object.entries(FCE.gen.SUPPORT)) assert.ok(kinds.length >= 2, tipo);
+  // the irregular verbs have one exercise on purpose
+  for (const [tipo, kinds] of Object.entries(FCE.gen.SUPPORT)) assert.ok(kinds.length >= (tipo === 'verbos' ? 1 : 2), tipo);
 });
 
 test('estructura also asks by purpose, and shared purposes never leak into the options (seeds 1-40)', () => {

@@ -3,9 +3,11 @@ const assert = require('node:assert');
 require('../js/rng.js');
 require('../data/index.js');
 require('../js/gen/index.js');
+require('../js/gen/extra.js');
 require('../js/gen/match.js');
 
 const FCE = globalThis.FCE;
+FCE.extra = {}; // these tests are about the cards built from the notes
 const all = () => FCE.gen.allEntries();
 const entries = (id) => all().filter((e) => e.section.id === id);
 const run = (es, seed = 1) => FCE.gen.match(es, all(), FCE.rng.make(seed));
@@ -49,11 +51,8 @@ test('colocaciones right column has exactly the 2 verbs and allows many-to-one',
   }
 });
 
-test('regla matches puntos to the rule titles (many-to-one)', () => {
-  const qs = run(entries('t1-present-perfect'));
-  assert.strictEqual(qs.length, 1);
-  assert.strictEqual(qs[0].left.length, 8);
-  assert.deepStrictEqual(qs[0].right.map((r) => r.text).sort(), ['Present Perfect Continuous', 'Present Perfect Simple']);
+test('a section practised only with sentences yields no match question', () => {
+  assert.deepStrictEqual(run(entries('t1-present-perfect')), []);
 });
 
 test('estructura matches by example, so shared purposes are not ambiguous', () => {

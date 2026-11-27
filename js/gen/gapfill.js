@@ -28,6 +28,7 @@
 
   function norm(s) {
     return String(s)
+      .replace(/[‘’]/g, "'") // phone keyboards type curly apostrophes
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .toLowerCase()
       .replace(/[,;-]/g, ' ')
@@ -67,9 +68,38 @@
     return { kind: 'gapfill', itemIds: [it.id], text, answers, options: options || null, explain };
   }
 
-  gen.gapfill = function (entries) {
+  // "didn't go" is also right written as "did not go".
+  function longForms(list) {
+    const out = list.slice();
+    for (const a of list) {
+      const long = a.replace(/(\w+)n't\b/g, '$1 not');
+      if (long !== a) out.push(long);
+    }
+    return out;
+  }
+
+  function fromExtra(entry) {
+    const { item: it, section } = entry;
     const out = [];
-    for (const { item: it, section } of entries) {
+    gen.extraOf(it).forEach((x, i) => {
+      if (x.choiceOnly) return;
+      // Vocabulary needs the meaning as a clue; grammar sentences carry their own "(verb)".
+      const hint = section.tipo === 'pares' ? ` (${it.definicion})`
+        : section.tipo === 'antonimos' ? ` (opposite of “${it.positivo}”)`
+        : section.tipo === 'estructura' && !x.text.includes('(') ? ` (${it.proposito})` : '';
+      const options = section.tipo !== 'colocaciones' ? null
+        : x.wrong.length ? [x.answers[0], ...x.wrong].sort() : section.opciones.slice();
+      out.push({
+        vid: `${it.id}:g${i}`,
+        make: () => q(it, x.text + hint, longForms(x.answers), `${x.full}\n${gen.summary(entry)}`, options),
+      });
+    });
+    return out;
+  }
+
+  // The questions built from the notes themselves.
+  function fromNotes({ item: it, section }) {
+    const out = [];
       switch (section.tipo) {
         case 'pares':
           out.push(q(it, `“${it.definicion}” → ___`, gen.variants(it.termino), `${it.termino} = ${it.definicion}`));
@@ -78,7 +108,7 @@
           out.push(q(it, `“${it.positivo}” → ___ (opposite)`, gen.variants(it.negativo), `${it.positivo} ↔ ${it.negativo}`));
           break;
         case 'colocaciones':
-          out.push(q(it, `___ ${it.resto}`, [it.verbo], `${it.verbo} ${it.resto}`, ['do', 'make']));
+          out.push(q(it, `___ ${it.resto}`, [it.verbo], `${it.verbo} ${it.resto}`, (section.opciones || ['do', 'make']).slice()));
           break;
         case 'tabla': {
           const exp = `${it.base} → ${it.comparativo} → ${it.superlativo}`;
@@ -90,10 +120,23 @@
         case 'regla':
           if (it.hueco) {
             const h = fromHueco(it.hueco);
-            out.push(q(it, h.text, h.answers, `${it.formula} — ${it.hueco.replace(/\{\{|\}\}/g, '')}`));
+            out.push(q(it, h.text, longForms(h.answers), `${it.formula} — ${it.hueco.replace(/\{\{|\}\}/g, '')}`));
           }
           break;
       }
+    return out;
+  }
+
+  // Without a random source, only the questions from the notes. With one, as many questions as the
+  // notes give for the item, picked in rotation among the notes and the extra sentences.
+  gen.gapfill = function (entries, pool, rng, used) {
+    const out = [];
+    for (const entry of entries) {
+      const notes = fromNotes(entry);
+      if (!rng) { out.push(...notes); continue; }
+      const variants = notes.map((question, i) => ({ vid: `${entry.item.id}:f${i}`, make: () => question }));
+      variants.push(...fromExtra(entry));
+      out.push(...gen.pickVariants(variants, notes.length || 1, rng, used));
     }
     return out;
   };

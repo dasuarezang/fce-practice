@@ -9,13 +9,13 @@ const t2 = () => temas().find((t) => t.id === 't2');
 const items = (t) => t.secciones.flatMap((s) => s.items);
 const byId = (id) => temas().flatMap(items).find((i) => i.id === id);
 
-test('both temas pass validation against the full inventory', () => {
+test('all temas pass validation against the full inventory', () => {
   assert.deepStrictEqual(validate(temas(), inventory).errors, []);
 });
 
 test('tema 2 title and total item count', () => {
   assert.strictEqual(t2().titulo, '2. Leisure and Pleasure');
-  assert.strictEqual(temas().flatMap(items).length, 99);
+  assert.strictEqual(temas().flatMap(items).length, 256);
 });
 
 test('tema 2 spot values from the notes', () => {

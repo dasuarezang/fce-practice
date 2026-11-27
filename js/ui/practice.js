@@ -102,6 +102,7 @@
         if (answered) return;
         answered = true;
         FCE.progress.record(q.itemIds, ok);
+        FCE.progress.markUsed(q.vids);
         if (exam) {
           // No verdict until the end: record the answer and move on.
           session.submit(ok);

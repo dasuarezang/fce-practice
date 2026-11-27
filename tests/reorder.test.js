@@ -3,9 +3,11 @@ const assert = require('node:assert');
 require('../js/rng.js');
 require('../data/index.js');
 require('../js/gen/index.js');
+require('../js/gen/extra.js');
 require('../js/gen/reorder.js');
 
 const FCE = globalThis.FCE;
+FCE.extraReorder = {}; // these tests are about the sentences from the notes
 const entries = (id) => FCE.gen.allEntries().filter((e) => e.section.id === id);
 const run = (id, seed = 1) => FCE.gen.reorder(entries(id), FCE.gen.allEntries(), FCE.rng.make(seed));
 

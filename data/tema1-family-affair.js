@@ -76,7 +76,7 @@
       { id: 't1-phrasal', titulo: 'Phrasal verbs', grupo: 'vocabulario', tipo: 'pares', items: phrasal },
       { id: 't1-adjetivos', titulo: 'Adjectives', grupo: 'vocabulario', tipo: 'pares', items: adjetivos },
       { id: 't1-antonimos', titulo: '+ Adjective : − Adjective', grupo: 'vocabulario', tipo: 'antonimos', items: antonimos },
-      { id: 't1-present-perfect', titulo: 'Present Perfect Simple vs Continuous', grupo: 'gramatica', tipo: 'regla', items: presentPerfect },
+      { id: 't1-present-perfect', titulo: 'Present Perfect Simple vs Continuous', grupo: 'gramatica', tipo: 'regla', soloFrases: true, items: presentPerfect },
       { id: 't1-do-make', titulo: 'Do or Make', grupo: 'vocabulario', tipo: 'colocaciones', items: doMake },
     ],
   });

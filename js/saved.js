@@ -1,7 +1,7 @@
 (function (root) {
   const FCE = (root.FCE = root.FCE || {});
   const KEY = 'fce.session.v1';
-  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder'];
+  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder', 'columns'];
 
   function store() {
     try { return root.localStorage || null; } catch (e) { return null; }

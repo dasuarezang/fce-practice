@@ -1,17 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert');
 require('../data/index.js');
-for (const f of ['index', 'kahoot', 'gapfill', 'match', 'reorder']) require(`../js/gen/${f}.js`);
+for (const f of ['index', 'extra', 'columns', 'kahoot', 'gapfill', 'match', 'reorder']) require(`../js/gen/${f}.js`);
 require('../js/rng.js');
 require('../js/practice.js');
 require('../js/theory.js');
 const { check } = require('../tools/check.js');
 const FCE = globalThis.FCE;
 
-test('check on real data has no failures and counts 99 items', () => {
+test('check on real data has no failures and counts 256 items', () => {
   const r = check();
   assert.deepStrictEqual(r.errors, []);
-  assert.strictEqual(r.count, 99);
+  assert.strictEqual(r.count, 256);
   assert.deepStrictEqual(r.warnings, []); // nothing left to confirm against the notebook
 });
 

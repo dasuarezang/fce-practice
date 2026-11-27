@@ -15,7 +15,17 @@
     return out;
   }
 
-  function buildGroup(items, tipo, rng) {
+  function buildGroup(items, section, rng, used) {
+    const tipo = section.tipo;
+    const vids = [];
+    // The card to be matched is the notes' own text or, in rotation, one of the extra sentences.
+    const cardText = (it, own, asSentence) => {
+      const variants = [{ vid: `${it.id}:m`, make: () => ({ text: own }) }];
+      gen.extraOf(it).forEach((x, i) => variants.push({ vid: `${it.id}:s${i}`, make: () => ({ text: asSentence(x) }) }));
+      const picked = gen.pickVariants(variants, 1, rng, used)[0];
+      vids.push(...picked.vids);
+      return picked.text;
+    };
     const left = [];
     const right = [];
     const pairs = {};
@@ -24,7 +34,7 @@
       switch (tipo) {
         case 'pares':
           left.push({ id: it.id, text: it.termino });
-          right.push({ id: it.id, text: it.definicion });
+          right.push({ id: it.id, text: cardText(it, it.definicion, (x) => x.text) });
           pairs[it.id] = it.id;
           lines.push(`${it.termino} = ${it.definicion}`);
           break;
@@ -41,7 +51,7 @@
           lines.push(`${gen.firstSentence(it.ejemplo)} → ${it.formula}`);
           break;
         case 'colocaciones':
-          left.push({ id: it.id, text: `___ ${it.resto}` });
+          left.push({ id: it.id, text: cardText(it, `___ ${it.resto}`, (x) => x.text) });
           pairs[it.id] = it.verbo;
           lines.push(`${it.verbo} ${it.resto}`);
           break;
@@ -55,30 +65,30 @@
           break;
       }
     }
-    if (tipo === 'colocaciones') {
-      right.push({ id: 'do', text: 'do' }, { id: 'make', text: 'make' });
-    }
+    const fixed = tipo === 'colocaciones' ? section.opciones || ['do', 'make'] : null;
+    if (fixed) right.push(...fixed.map((o) => ({ id: o, text: o })));
     return {
       kind: 'match',
+      vids,
       itemIds: items.map((i) => i.id),
       left: rng.shuffle(left),
-      right: tipo === 'colocaciones' ? right : rng.shuffle(right),
+      right: fixed ? right : rng.shuffle(right),
       pairs,
       explain: lines.join('\n'),
     };
   }
 
-  gen.match = function (entries, pool, rng, size) {
+  gen.match = function (entries, pool, rng, size, used) {
     const n = size || 5;
     const bySection = new Map();
     for (const e of entries) {
-      if (!SUPPORTED.includes(e.section.tipo)) continue;
-      if (!bySection.has(e.section.id)) bySection.set(e.section.id, { tipo: e.section.tipo, items: [] });
+      if (!SUPPORTED.includes(e.section.tipo) || e.section.soloFrases) continue;
+      if (!bySection.has(e.section.id)) bySection.set(e.section.id, { section: e.section, items: [] });
       bySection.get(e.section.id).items.push(e.item);
     }
     const out = [];
-    for (const { tipo, items } of bySection.values()) {
-      for (const group of chunk(rng.shuffle(items), n)) out.push(buildGroup(group, tipo, rng));
+    for (const { section, items } of bySection.values()) {
+      for (const group of chunk(rng.shuffle(items), n)) out.push(buildGroup(group, section, rng, used));
     }
     return out;
   };

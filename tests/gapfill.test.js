@@ -3,11 +3,13 @@ const assert = require('node:assert');
 require('../js/rng.js');
 require('../data/index.js');
 require('../js/gen/index.js');
+require('../js/gen/extra.js');
 require('../js/gen/gapfill.js');
 
 const FCE = globalThis.FCE;
 const entries = (id) => FCE.gen.allEntries().filter((e) => e.section.id === id);
-const run = (id) => FCE.gen.gapfill(entries(id), FCE.gen.allEntries(), FCE.rng.make(1));
+// Without a random source only the questions from the notes are built (the extra bank is covered in new-units.test.js).
+const run = (id) => FCE.gen.gapfill(entries(id));
 const qOf = (qs, itemId) => qs.find((q) => q.itemIds[0] === itemId);
 
 test('variants splits on "/" and trims', () => {
