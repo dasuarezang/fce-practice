@@ -28,8 +28,8 @@
     const tiles = sections.map(({ t, s }) => {
       const input = h('input', { type: 'checkbox', checked: true, onchange: (e) => { if (e.target.checked) picked.add(s.id); else picked.delete(s.id); } });
       return h('label', { class: 'sel-tile on' }, input,
-        h('span', { class: 'sel-title' }, s.titulo), h('span', { class: 'sel-meta' }, `${t.titulo.split('.')[0]}. · ${s.items.length} cards`),
-        h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, '✓'));
+        h('span', { class: 'sel-title' }, s.titulo), h('span', { class: 'sel-meta' }, `Unit ${t.titulo.split('.')[0]}, ${s.items.length} cards`),
+        h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, FCE.dom.icon('check')));
     });
     // keep the "on" look in sync with the checkboxes
     for (const tile of tiles) tile.querySelector('input').addEventListener('change', (e) => tile.classList.toggle('on', e.target.checked));
@@ -89,8 +89,8 @@
         h('span', { class: 'flash-side eyebrow' }, 'Tap to flip'),
         h('span', { class: 'flash-text' }, c.front));
       const answers = h('div', { class: 'row flash-actions', hidden: true },
-        h('button', { class: 'btn quiet', type: 'button', onclick: () => mark(false) }, '✕ Not yet'),
-        h('button', { class: 'btn', type: 'button', onclick: () => mark(true) }, '✓ Knew it'));
+        h('button', { class: 'btn quiet', type: 'button', onclick: () => mark(false) }, FCE.dom.icon('cross'), ' Not yet'),
+        h('button', { class: 'btn', type: 'button', onclick: () => mark(true) }, FCE.dom.icon('check'), ' Knew it'));
       function flip() {
         flipped = !flipped;
         face.classList.toggle('back', flipped);

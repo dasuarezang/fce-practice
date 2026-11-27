@@ -45,12 +45,12 @@
     const wrongCount = summary.total - summary.correct;
 
     const score = h('div', { class: 'stack', style: 'gap:8px' },
-      h('span', { class: 'eyebrow res-eyebrow' }, (data.exam ? 'Exam result' : 'Your result') + (pct >= PASS ? ' · passed' : ' · not passed yet')),
+      h('span', { class: 'eyebrow res-eyebrow' }, (data.exam ? 'Exam result' : 'Your result') + (pct >= PASS ? ': passed' : ': not passed yet')),
       h('h1', { class: 'title-xl res-pct', 'data-pct': pct }, pct + '%'),
       h('p', { class: 'muted' }, `${summary.correct} of ${summary.total} right first time.`),
       h('div', { class: 'res-tally' },
-        h('span', { class: 'tally ok' }, `✓ ${summary.correct} right`),
-        h('span', { class: 'tally bad' }, `✕ ${wrongCount} wrong`)));
+        h('span', { class: 'tally ok' }, FCE.dom.icon('check'), ` ${summary.correct} right`),
+        h('span', { class: 'tally bad' }, FCE.dom.icon('cross'), ` ${wrongCount} wrong`)));
 
     const review = h('section', { class: 'card stack' },
       h('h2', { class: 'title-l' }, 'Question by question'),

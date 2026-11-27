@@ -26,7 +26,9 @@
 .bar-title { display: flex; flex-direction: column; align-items: center; line-height: 1.15; text-align: center; }
 .bar-name { font-weight: 700; letter-spacing: -0.01em; }
 .bar-by { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); }
-.bar .linklike { font-size: 15px; text-align: left; justify-self: start; }
+.bar .theme-toggle.home-btn { justify-self: start; display: grid; place-items: center; font-size: 22px; color: var(--link); }
+.bar .theme-toggle.home-btn .ico svg { stroke-width: 2.2; }
+.bar .theme-toggle.home-btn:hover { transform: none; }
 .bar .theme-toggle {
   justify-self: end;
   width: 44px;

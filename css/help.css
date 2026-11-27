@@ -26,7 +26,7 @@
 .tone-24 { --tone: var(--c24); }
 .help-sub { margin: 34px 0 14px; }
 .title-m { font-size: 22px; font-weight: 700; }
-.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone, var(--link)); margin-bottom: 6px; }
+.kicker { font-size: 14px; font-weight: 700; color: var(--tone, var(--link)); margin-bottom: 6px; }
 
 /* Cards with a colour bar and a tinted icon */
 .help-card, .install { position: relative; overflow: hidden; border-top: 4px solid var(--tone); }
@@ -81,6 +81,8 @@
 .install { padding: 26px; margin-bottom: 6px; }
 .install-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .seg { display: inline-flex; align-self: flex-start; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 999px; background: var(--line); }
+.seg-logo { display: inline-flex; margin-right: 7px; vertical-align: -0.18em; }
+.seg-logo svg { width: 1.15em; height: 1.15em; }
 .seg-btn { border: 0; background: transparent; padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--muted); }
 .seg-btn[aria-selected="true"] { background: var(--tone); color: #06101f; }
 .install-note { font-size: 15px; margin-bottom: 16px; }

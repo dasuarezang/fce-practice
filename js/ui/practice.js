@@ -55,7 +55,7 @@
     function teach(entries, then) {
       stage.replaceChildren(
         h('div', { class: 'card solid teach' },
-          h('span', { class: 'eyebrow' }, entries.length > 1 ? 'Before you answer · structures' : 'Before you answer · structure'),
+          h('span', { class: 'eyebrow' }, entries.length > 1 ? 'Before you answer: structures' : 'Before you answer: structure'),
           entries.map(({ item }) =>
             h('article', { class: 't-expr' },
               h('p', { class: 't-purpose' }, item.proposito),

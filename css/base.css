@@ -217,7 +217,9 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .muted { color: var(--muted); }
-.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.ico { display: inline-flex; flex: none; vertical-align: -0.14em; }
+.ico svg { width: 1em; height: 1em; }
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--muted); }
 .title-xl { font-size: clamp(36px, 8vw, 56px); font-weight: 750; letter-spacing: -0.035em; line-height: 1.02; }
 .title-l { font-size: 28px; font-weight: 700; }
 
@@ -294,3 +296,4 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 .foot-links .linklike { font-size: 13px; font-weight: 600; }
 .foot-by { text-decoration: none; }
 .foot-by:hover { text-decoration: underline; text-underline-offset: 3px; }
+.foot-by { border-left: 1px solid var(--line); padding-left: 12px; }

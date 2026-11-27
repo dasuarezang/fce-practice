@@ -101,7 +101,7 @@
       soundBtn.setAttribute('aria-pressed', String(on));
     }
     paintSound();
-    backBtn = h('button', { class: 'linklike', type: 'button', onclick: () => go('home') }, '‹ Home');
+    backBtn = h('button', { class: 'theme-toggle home-btn', type: 'button', 'aria-label': 'Home', title: 'Home', onclick: () => go('home') }, FCE.dom.icon('home'));
     const bar = h('header', { class: 'bar glass' },
       h('div', { class: 'bar-inner' }, backBtn, h('span', { class: 'bar-title' }, h('span', { class: 'bar-name' }, 'FCE Practice'), h('span', { class: 'bar-by' }, 'by DSA')), h('span', { class: 'bar-tools' }, soundBtn, themeBtn)));
     screenEl = h('main', { class: 'screen', id: 'screen' });
@@ -112,7 +112,6 @@
           h('button', { class: 'linklike help-link', type: 'button', onclick: () => go('help') },
             h('span', { class: 'help-mark', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17.2h.01"/></svg>' }),
             'How it works'),
-          h('span', { 'aria-hidden': 'true' }, '·'),
           h('a', { class: 'foot-by', href: 'https://dasuarezang.github.io/', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'by DSA (opens my CV website in a new tab)' }, 'by DSA'))));
     app.append(bar, screenEl, foot);
     pinBackground();

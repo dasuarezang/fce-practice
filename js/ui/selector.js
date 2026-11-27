@@ -136,7 +136,7 @@
               input,
               h('span', { class: 'sel-title' }, s.titulo),
               h('span', { class: 'sel-meta' }, `${s.items.length} ${s.items.length === 1 ? 'item' : 'items'}`),
-              h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, '✓'));
+              h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, FCE.dom.icon('check')));
             inputs.set(s.id, input);
             tiles.set(s.id, tile);
             return tile;

@@ -52,7 +52,7 @@
         card.append(h('div', { class: 'prog-row', 'data-section': s.id },
           h('div', { class: 'stack', style: 'gap:6px;flex:1;min-width:0' },
             h('div', { class: 'row', style: 'justify-content:space-between;gap:8px' },
-              h('strong', null, s.titulo), h('span', { class: 'muted small' }, `${p}% · ${c.mastered}/${c.total}${c.weak ? ` · ${c.weak} weak` : ''}`)),
+              h('strong', null, s.titulo), h('span', { class: 'muted small' }, `${p}%, ${c.mastered}/${c.total}${c.weak ? `, ${c.weak} weak` : ''}`)),
             h('div', { class: 'progress' }, h('i', { style: `width:${p}%` }))),
           h('button', { class: 'btn quiet', type: 'button', onclick: () => FCE.app.go('selector', { sectionIds: [s.id] }) }, 'Practise')));
       }

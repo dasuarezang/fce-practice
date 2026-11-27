@@ -19,7 +19,7 @@
     const g = stat(all);
     el.append(
       h('h1', { class: 'title-l' }, 'Syllabus coverage'),
-      h('p', { class: 'muted', style: 'margin:6px 0 20px' }, `${g.total} items in the notes · ${g.worked} practised · ${g.failed} with mistakes`));
+      h('p', { class: 'muted', style: 'margin:6px 0 20px' }, `${g.total} items in the notes, ${g.worked} practised, ${g.failed} with mistakes`));
 
     const flagged = [];
     for (const tema of FCE.temas) {
@@ -28,7 +28,7 @@
         for (const i of s.items) if (i.revisar) flagged.push({ id: i.id, note: i.revisar, section: s.titulo });
         const pages = [...new Set(s.items.map((i) => i.fuente))].sort().join(', ');
         return h('tr', { 'data-section': s.id },
-          h('th', { scope: 'row' }, s.titulo, h('span', { class: 'muted small' }, ` · p. ${pages}`)),
+          h('th', { scope: 'row' }, s.titulo, h('span', { class: 'muted small' }, `, p. ${pages}`)),
           h('td', null, String(c.total)), h('td', null, String(c.worked)), h('td', { class: c.failed ? 'bad-text' : '' }, String(c.failed)));
       });
       el.append(h('section', { class: 'card solid', style: 'margin-bottom:16px;overflow-x:auto' },

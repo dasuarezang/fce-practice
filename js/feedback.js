@@ -91,7 +91,7 @@
           rule.use = 'Exception to “in” + part of a day';
           rule.careful = 'in the morning, in the afternoon, in the evening';
         } else {
-          rule.group = group.join(' · ');
+          rule.group = group.join(', ');
           if (it.nota === 'in + part of a day' && night) rule.careful = `${night.verbo} ${night.resto}`;
         }
         return rule;
@@ -101,9 +101,9 @@
         const line = nota && (section.intro || []).find((l) => l.toLowerCase().startsWith(nota.toLowerCase()));
         const group = section.items.filter((o) => o.id !== it.id && o.nota === it.nota).map((o) => `${o.base} → ${o.comparativo}`);
         return {
-          topic: nota ? `${section.titulo} · ${nota}` : section.titulo,
+          topic: nota ? `${section.titulo}: ${nota}` : section.titulo,
           key: it.base, value: `${it.comparativo} → ${it.superlativo}`, mark: '→',
-          use: line || '', group: group.slice(0, 3).join(' · '),
+          use: line || '', group: group.slice(0, 3).join(', '),
         };
       }
       case 'regla': {
@@ -120,7 +120,7 @@
       case 'estructura': {
         const use = why && why.use !== null && section.usos ? section.usos[why.use] : null;
         return {
-          topic: it.signo ? `${section.titulo} · ${SIGN[it.signo]}` : it.proposito,
+          topic: it.signo ? `${section.titulo} (${SIGN[it.signo]})` : it.proposito,
           key: it.formula,
           use: use ? use.uso : '',
           clue,

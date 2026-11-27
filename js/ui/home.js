@@ -15,7 +15,7 @@
     el.classList.add('wide');
     el.append(
       h('div', { class: 'stack', style: 'gap:8px;margin:8px 0 28px' },
-        h('span', { class: 'eyebrow' }, 'Cambridge First · class notes'),
+        h('span', { class: 'eyebrow' }, 'Cambridge First class notes'),
         h('h1', { class: 'title-xl' }, 'Practise what you have covered in class.')
       )
     );
@@ -73,7 +73,10 @@
       h('div', { class: 'row home-tools' },
         h('button', { class: 'btn secondary', type: 'button', 'data-go': 'flashcards', onclick: () => FCE.app.go('flashcards') }, 'Flashcards'),
         h('button', { class: 'btn secondary', type: 'button', 'data-go': 'progress', onclick: () => FCE.app.go('progress') }, 'My progress')),
-      h('p', { style: 'margin-top:20px' },
-        h('button', { class: 'linklike', type: 'button', onclick: () => FCE.app.go('coverage') }, 'View coverage of the syllabus')));
+      h('button', { class: 'choice card cov-card', type: 'button', 'data-go': 'coverage', onclick: () => FCE.app.go('coverage') },
+        h('span', { class: 'choice-kicker' }, 'Check'),
+        h('span', { class: 'choice-title' }, 'Syllabus coverage'),
+        h('span', { class: 'muted' }, 'What you have practised from each unit.'),
+        h('span', { class: 'choice-go', 'aria-hidden': 'true' }, '→')));
   };
 })(globalThis);

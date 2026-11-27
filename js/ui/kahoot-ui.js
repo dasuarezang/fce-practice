@@ -16,8 +16,8 @@
         document.removeEventListener('keydown', onKey);
         tiles.forEach((t, idx) => {
           t.disabled = true;
-          if (idx === q.answer) { t.classList.add('right'); t.querySelector('.tile-mark').textContent = '✓'; }
-          else if (idx === i) { t.classList.add('wrong'); t.querySelector('.tile-mark').textContent = '✗'; }
+          if (idx === q.answer) { t.classList.add('right'); t.querySelector('.tile-mark').append(FCE.dom.icon('check')); }
+          else if (idx === i) { t.classList.add('wrong'); t.querySelector('.tile-mark').append(FCE.dom.icon('cross')); }
           else t.classList.add('dim');
         });
         onAnswer(i === q.answer, q.options[i]);

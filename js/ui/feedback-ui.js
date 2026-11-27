@@ -31,7 +31,7 @@
   function pairs(list) {
     return h('ul', { class: 'fb-pairs' }, list.map((p) =>
       h('li', { class: p.ok ? 'ok' : 'bad' },
-        h('span', { class: 'fb-dot', 'aria-label': p.ok ? 'Right' : 'Wrong' }, p.ok ? '✓' : '✕'),
+        h('span', { class: 'fb-dot', 'aria-label': p.ok ? 'Right' : 'Wrong' }, FCE.dom.icon(p.ok ? 'check' : 'cross')),
         h('div', null,
           h('p', null, h('span', null, p.left), h('span', { class: 'fb-mark' }, '→'), h('strong', null, p.right)),
           p.yours ? h('p', { class: 'fb-yours' }, 'You chose: ', h('s', null, p.yours)) : null))));
@@ -42,7 +42,7 @@
     const { ok } = view;
     return h('div', { class: 'fb card solid ' + (ok ? 'ok' : 'bad') },
       h('div', { class: 'fb-head' },
-        h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, ok ? '✓' : '✕'),
+        h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, FCE.dom.icon(ok ? 'check' : 'cross')),
         h('h4', null, ok ? 'Correct' : 'Not quite')),
       view.pairs ? pairs(view.pairs) : [
         ok

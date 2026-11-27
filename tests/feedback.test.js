@@ -21,7 +21,7 @@ test('a failed preposition shows both answers, the rule of the notes, its group 
   assert.deepStrictEqual(v.sentence.filter((p) => p.hit).map((p) => p.t), ['in']);
   const [r] = v.rules;
   assert.deepStrictEqual([r.key, r.value], ['in', 'part of a day']);
-  assert.strictEqual(r.group, 'the morning · the afternoon · the evening');
+  assert.strictEqual(r.group, 'the morning, the afternoon, the evening');
   assert.strictEqual(r.careful, 'at night');
 });
 
@@ -29,7 +29,7 @@ test('a tense sentence says which use of the notes applies, the clue and the irr
   const id = 't3-form-ps-pos';
   const v = FCE.feedback.build(q('kahoot', id, 'e2', { options: ['go', 'went'], answer: 1 }), false, 'go');
   const [r] = v.rules;
-  assert.strictEqual(r.topic, 'Past Simple · affirmative');
+  assert.strictEqual(r.topic, 'Past Simple (affirmative)');
   assert.strictEqual(r.use, 'Completed actions at a specific time in the past');
   assert.match(r.clue, /last summer/);
   assert.strictEqual(r.verb, 'go → went → been/gone (irregular)');
