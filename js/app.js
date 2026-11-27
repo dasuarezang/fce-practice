@@ -44,29 +44,42 @@
     }
   }
 
-  // The coloured blocks are sized once from the screen, not from the window: scrolling, the mobile
-  // address bar or resizing the window never moves or rescales them. Only a rotation re-measures.
+  // The coloured blocks are sized from the screen, not from the window. On a touch screen the window
+  // size is ignored altogether: pinch zoom changes it (iPhone reports only what is visible), and
+  // reacting to it made the blocks jump. With a mouse they also cover a window larger than the screen.
+  function backgroundSize({ touch, portrait, screenW, screenH, winW, winH }) {
+    const long = Math.max(screenW || 0, screenH || 0);
+    const short = Math.min(screenW || 0, screenH || 0);
+    const w = portrait ? short : long;
+    const h = portrait ? long : short;
+    if (!w || !h) return { w: winW, h: winH };
+    return touch ? { w, h } : { w: Math.max(w, winW), h: Math.max(h, winH) };
+  }
+
   function pinBackground() {
-    let bw = 0;
-    let bh = 0;
-    const set = () => {
+    const matches = (query) => !!(root.matchMedia && root.matchMedia(query).matches);
+    let size = { w: 0, h: 0 };
+    const measure = () => {
       const s = root.screen || {};
-      const long = Math.max(s.width || 0, s.height || 0);
-      const short = Math.min(s.width || 0, s.height || 0);
-      const portrait = root.innerHeight > root.innerWidth;
-      const rs = document.documentElement.style;
-      // never smaller than the window itself (e.g. browser zoomed out)
-      bw = Math.max(portrait ? short : long, root.innerWidth);
-      bh = Math.max(portrait ? long : short, root.innerHeight);
-      rs.setProperty('--bw', bw + 'px');
-      rs.setProperty('--bh', bh + 'px');
+      return backgroundSize({
+        touch: matches('(pointer: coarse)'),
+        // The orientation of the layout, which zoom does not change (the window's proportions do).
+        portrait: root.matchMedia ? matches('(orientation: portrait)') : root.innerHeight > root.innerWidth,
+        screenW: s.width, screenH: s.height, winW: root.innerWidth, winH: root.innerHeight,
+      });
     };
-    set();
-    let wasPortrait = root.innerHeight > root.innerWidth;
+    const apply = (next) => {
+      size = next;
+      const rs = document.documentElement.style;
+      rs.setProperty('--bw', next.w + 'px');
+      rs.setProperty('--bh', next.h + 'px');
+    };
+    apply(measure());
     root.addEventListener('resize', () => {
-      const p = root.innerHeight > root.innerWidth;
-      // Re-measure only on rotation, or if the window grows past the layer (it never shrinks the blocks).
-      if (p !== wasPortrait || root.innerWidth > bw || root.innerHeight > bh) { wasPortrait = p; set(); }
+      const next = measure();
+      // Only a rotation or a window that outgrows the layer; the blocks never shrink for less than that.
+      const rotated = (next.w > next.h) !== (size.w > size.h);
+      if (rotated || next.w > size.w || next.h > size.h) apply(next);
     });
   }
 
@@ -130,7 +143,7 @@
     render();
   }
 
-  FCE.app = { go, replace, start };
+  FCE.app = { go, replace, start, backgroundSize };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();

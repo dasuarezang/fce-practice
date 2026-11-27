@@ -38,11 +38,15 @@
     let width = 0;
     let step = 0;
     let bend = 0;
+    let layout = '';
     let last = null;
 
     function measure() {
+      // The size of the layout, which pinch zoom does not change (the window's size does).
+      const height = document.documentElement.clientHeight;
       width = host.clientWidth;
       if (!width) return;
+      layout = width + 'x' + height;
       const card = cards[0];
       step = card.offsetWidth + parseFloat(getComputedStyle(card).marginRight || 0);
       // Enough sets that a card never jumps while it is still in sight.
@@ -54,7 +58,7 @@
         }
       }
       // Gentler on phones (easier to read) and on short windows (less height).
-      bend = width < 600 ? 12 : root.innerHeight < 800 ? 16 : root.innerHeight < 1100 ? 26 : 48;
+      bend = width < 600 ? 12 : height < 800 ? 16 : height < 1100 ? 26 : 48;
       host.style.height = Math.max(...cards.map((c) => c.offsetHeight)) + bend + 24 + 'px';
       place();
     }
@@ -69,7 +73,7 @@
     }
 
     function frame(now) {
-      if (!host.isConnected) { root.removeEventListener('resize', measure); return; }
+      if (!host.isConnected) { root.removeEventListener('resize', onResize); return; }
       const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05);
       last = now;
       if (!width) measure();
@@ -131,7 +135,11 @@
     });
     host.addEventListener('focusout', () => { focused = false; });
 
-    root.addEventListener('resize', measure);
+    // A resize that leaves the layout as it was (pinch zoom) must not rebuild anything.
+    function onResize() {
+      if (host.clientWidth + 'x' + document.documentElement.clientHeight !== layout) measure();
+    }
+    root.addEventListener('resize', onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (host.isConnected) measure(); });
     root.requestAnimationFrame(frame);
     return host;
