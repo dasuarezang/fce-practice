@@ -108,5 +108,8 @@
     el.append(h('h1', { class: 'title-l', style: 'margin-bottom:14px' }, 'Theory'), tabs, host);
     root.addEventListener('scroll', spy, { passive: true });
     show((params && params.temaId) || remembered() || temas[0].id, false);
+    const wanted = params && params.sectionId;
+    // After the app has scrolled the new screen to the top.
+    if (wanted) setTimeout(() => { const card = document.getElementById('sec-' + wanted); if (card && el.isConnected) card.scrollIntoView({ block: 'start' }); }, 60);
   };
 })(globalThis);

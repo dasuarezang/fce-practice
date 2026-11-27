@@ -38,6 +38,15 @@
     const tiles = new Map(); // sectionId -> label
     const temaCount = new Map(); // temaId -> span
     const temaToggles = new Map(); // temaId -> button
+    const temaCards = new Map(); // temaId -> section
+    const tabs = h('div', { class: 'th-tabs sel-tabs', role: 'tablist', 'aria-label': 'Units' });
+    const tabCounts = new Map(); // temaId -> badge with what is ticked in that unit
+
+    function showUnit(id) {
+      for (const [tid, card] of temaCards) card.hidden = tid !== id;
+      for (const tab of tabs.children) tab.setAttribute('aria-selected', String(tab.dataset.tema === id));
+      try { sessionStorage.setItem('fce.selectorUnit', id); } catch (e) { /* only a convenience */ }
+    }
 
     function itemCount() {
       return FCE.practice.itemsOf([...selected]).length;
@@ -57,6 +66,7 @@
         const total = t.secciones.reduce((a, s) => a + s.items.length, 0);
         const sel = t.secciones.filter((s) => selected.has(s.id)).reduce((a, s) => a + s.items.length, 0);
         temaCount.get(t.id).textContent = `${sel} of ${total} items`;
+        tabCounts.get(t.id).textContent = sel ? String(sel) : '';
         temaToggles.get(t.id).textContent = ids.every((id) => selected.has(id)) ? 'Clear all' : 'Select all';
       }
       const available = selected.size ? FCE.practice.kindsFor([...selected]) : [];
@@ -101,7 +111,7 @@
     }
 
     el.append(h('h1', { class: 'title-l' }, 'Choose what to practise'),
-      h('p', { class: 'muted', style: 'margin:6px 0 22px' }, 'Tick the subtopics to include.'));
+      h('p', { class: 'muted', style: 'margin:6px 0 22px' }, 'Pick a unit and tick the subtopics. You can mix units.'));
 
     const main = h('div', { class: 'sel-main' });
     for (const tema of temas) {
@@ -118,9 +128,15 @@
       temaCount.set(tema.id, count);
       temaToggles.set(tema.id, toggle);
 
-      const card = h('section', { class: 'card tema-card' },
+      const color = FCE.dom.unitColor(tema.id);
+      const [, num, name] = tema.titulo.match(/^(\d+)\.\s*(.*)$/) || [null, '', tema.titulo];
+      const badge = h('span', { class: 'tab-count' });
+      tabCounts.set(tema.id, badge);
+      tabs.append(h('button', { class: 'th-tab', type: 'button', role: 'tab', 'data-tema': tema.id, style: `--tab:${color}`, onclick: () => showUnit(tema.id) },
+        h('span', { class: 'th-tab-num' }, num), h('span', { class: 'th-tab-name' }, name), badge));
+      const card = h('section', { class: 'card tema-card', style: `--unit:${color}` },
         h('div', { class: 'tema-head' },
-          h('h2', { class: 'title-l' }, tema.titulo),
+          h('h2', { class: 'title-l unit-title' }, tema.titulo),
           h('div', { class: 'row', style: 'gap:14px' }, count, toggle)));
       for (const [grupo, label] of GROUPS) {
         const secs = tema.secciones.filter((s) => s.grupo === grupo);
@@ -142,6 +158,7 @@
             return tile;
           }))));
       }
+      temaCards.set(tema.id, card);
       main.append(card);
     }
 
@@ -154,9 +171,14 @@
       startBtn, message);
 
     el.append(
-      h('div', { class: 'sel-layout' }, main, side),
+      h('div', { class: 'sel-layout' }, h('div', { class: 'stack', style: 'gap:14px' }, tabs, main), side),
       h('div', { class: 'startbar glass' }, h('div', { class: 'startbar-inner' }, counter, startBtn2))
     );
+    // Start on the unit that already has something ticked, else the last one looked at.
+    let last = null;
+    try { last = sessionStorage.getItem('fce.selectorUnit'); } catch (e) { /* no memory: first unit */ }
+    const ticked = temas.find((t) => allIds(t).some((id) => selected.has(id)));
+    showUnit((pre || ticked || temas.find((t) => t.id === last) || temas[0]).id);
     refresh();
   };
 })(globalThis);

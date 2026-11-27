@@ -2,7 +2,7 @@
   const FCE = (root.FCE = root.FCE || {});
   const { h } = FCE.dom;
 
-  // My progress: mastery per subtopic, and the backup tools (file, code, reset).
+  // My progress: what has been practised and mastered per unit and subtopic, and the backup tools.
   FCE.screens.progress = function (el) {
     el.classList.add('wide');
     const weak = new Set(FCE.progress.weakIds());
@@ -37,6 +37,7 @@
       h('div', { class: 'big-count' }, gp + '%'),
       h('div', { class: 'progress' }, h('i', { style: `width:${gp}%` })),
       h('div', { class: 'res-tally' },
+        h('span', { class: 'tally' }, `${g.started} practised`),
         h('span', { class: 'tally ok' }, `${g.mastered} mastered`),
         h('span', { class: 'tally bad' }, `${g.weak} weak`),
         h('span', { class: 'tally' }, `${g.total - g.started} not started`)),
@@ -44,19 +45,35 @@
         ? h('p', { class: 'muted' }, 'Start with: ', h('strong', null, next.s.titulo), ` (${next.t.titulo})`)
         : null));
 
+    const percent = (c) => (c.total ? Math.round((c.mastered / c.total) * 100) : 0);
+    const flagged = [];
+
     for (const tema of FCE.temas) {
-      const card = h('section', { class: 'card stack', style: 'margin-top:16px' }, h('h2', { class: 'title-l' }, tema.titulo));
+      const unit = stat(tema.secciones.flatMap((s) => s.items));
+      const card = h('section', { class: 'card prog-unit', style: `--unit:${FCE.dom.unitColor(tema.id)}` },
+        h('div', { class: 'tema-head' },
+          h('h2', { class: 'title-l unit-title' }, tema.titulo),
+          FCE.dom.ring(percent(unit), 'mastered')));
       for (const s of tema.secciones) {
         const c = stat(s.items);
-        const p = c.total ? Math.round((c.mastered / c.total) * 100) : 0;
+        for (const i of s.items) if (i.revisar) flagged.push({ id: i.id, note: i.revisar });
+        const pages = [...new Set(s.items.map((i) => i.fuente))].sort().join(', ');
         card.append(h('div', { class: 'prog-row', 'data-section': s.id },
-          h('div', { class: 'stack', style: 'gap:6px;flex:1;min-width:0' },
-            h('div', { class: 'row', style: 'justify-content:space-between;gap:8px' },
-              h('strong', null, s.titulo), h('span', { class: 'muted small' }, `${p}%, ${c.mastered}/${c.total}${c.weak ? `, ${c.weak} weak` : ''}`)),
-            h('div', { class: 'progress' }, h('i', { style: `width:${p}%` }))),
+          FCE.dom.ring(percent(c), 'mastered'),
+          h('div', { class: 'stack', style: 'gap:4px;flex:1;min-width:0' },
+            h('strong', null, s.titulo),
+            h('div', { class: 'prog-meta' },
+              h('span', { class: 'muted' }, `${c.started} of ${c.total} practised, p. ${pages}`),
+              c.weak ? h('span', { class: 'tally bad' }, `${c.weak} weak`) : null)),
           h('button', { class: 'btn quiet', type: 'button', onclick: () => FCE.app.go('selector', { sectionIds: [s.id] }) }, 'Practise')));
       }
       el.append(card);
+    }
+
+    if (flagged.length) {
+      el.append(h('section', { class: 'card stack', style: 'margin-top:16px' },
+        h('h2', { class: 'title-l' }, 'To confirm against the notebook'),
+        h('ul', { class: 'fails' }, flagged.map((f) => h('li', { 'data-revisar': f.id }, h('span', null, h('strong', null, f.id), ': ', f.note))))));
     }
 
     // ---- Backup ----

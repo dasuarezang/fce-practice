@@ -28,7 +28,7 @@
     const tiles = sections.map(({ t, s }) => {
       const input = h('input', { type: 'checkbox', checked: true, onchange: (e) => { if (e.target.checked) picked.add(s.id); else picked.delete(s.id); } });
       return h('label', { class: 'sel-tile on' }, input,
-        h('span', { class: 'sel-title' }, s.titulo), h('span', { class: 'sel-meta' }, `Unit ${t.titulo.split('.')[0]}, ${s.items.length} cards`),
+        h('span', { class: 'sel-title' }, s.titulo), h('span', { class: 'sel-meta' }, `${s.items.length} cards`),
         h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, FCE.dom.icon('check')));
     });
     // keep the "on" look in sync with the checkboxes
@@ -65,7 +65,10 @@
       h('p', { class: 'muted', style: 'margin:6px 0 20px' }, 'Quick vocabulary review. Flip each card, then say whether you knew it.'),
       h('section', { class: 'card stack' },
         h('span', { class: 'eyebrow' }, 'Subtopics'),
-        h('div', { class: 'sel-grid' }, tiles),
+        FCE.temas.filter((t) => sections.some((x) => x.t === t)).map((t) =>
+          h('div', { style: `--unit:${FCE.dom.unitColor(t.id)}` },
+            h('h2', { class: 'unit-label' }, t.titulo),
+            h('div', { class: 'sel-grid' }, tiles.filter((_, i) => sections[i].t === t)))),
         h('div', null, h('span', { class: 'eyebrow' }, 'Direction'), dirBox),
         h('div', null, h('span', { class: 'eyebrow' }, 'Cards'), weakBox),
         h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: start }, 'Start'), msg)));

@@ -12,7 +12,6 @@
   position: sticky;
   top: 12px;
   z-index: 20;
-  width: min(736px, calc(100% - 24px));
   margin: 12px auto 0;
   border-radius: 999px;
 }
@@ -25,10 +24,17 @@
 }
 .bar-title { display: flex; flex-direction: column; align-items: center; line-height: 1.15; text-align: center; }
 .bar-name { font-weight: 700; letter-spacing: -0.01em; }
-.bar-by { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); }
-.bar .theme-toggle.home-btn { justify-self: start; display: grid; place-items: center; font-size: 22px; color: var(--link); }
+.bar .theme-toggle.home-btn { justify-self: start; display: grid; place-items: center; font-size: var(--text-xl); color: var(--link); }
 .bar .theme-toggle.home-btn .ico svg { stroke-width: 2.2; }
 .bar .theme-toggle.home-btn:hover { transform: none; }
+.bar-ask { display: block; margin: 2px 0; font-size: var(--text-s); font-weight: 600; line-height: 1.25; color: var(--link); text-align: center; text-wrap: balance; }
+.bar-ask[hidden] { display: none; }
+/* Phones, home page: there is no home button, so the name goes to the left and the question fits in one line. */
+@media (max-width: 560px) {
+  .bar-inner:has(.bar-ask:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-inner:has(.bar-ask:not([hidden])) .home-btn { display: none !important; }
+  .bar-inner:has(.bar-ask:not([hidden])) .bar-title { align-items: flex-start; text-align: left; padding-left: 6px; }
+}
 .bar .theme-toggle {
   justify-self: end;
   width: 44px;
@@ -51,3 +57,14 @@
 .bar .sound-toggle { color: var(--muted); }
 .bar .sound-toggle[aria-pressed="true"] { color: var(--link); }
 .bar .sound-toggle:hover { transform: none; }
+
+/* Small phones: the name stays on one line and the question follows the name's alignment. */
+.bar-name { white-space: nowrap; }
+@media (max-width: 560px) { .bar-inner:has(.bar-ask:not([hidden])) .bar-ask { text-align: left; } }
+@media (max-width: 360px) { .bar-inner { gap: 6px; } .bar-ask { font-size: var(--text-xs); } }
+
+/* Phones: the question of the home page fits in one line. */
+@media (max-width: 560px) { .bar .bar-ask { font-size: var(--text-xs); } .bar-inner:has(.bar-ask:not([hidden])) .bar-title { padding-left: 0; } }
+@media (min-width: 380px) { .bar .bar-ask { white-space: nowrap; } }
+/* Light theme: the white border of the glass does not show on white; give the plain buttons a visible edge. */
+:root[data-theme="light"] .btn.secondary, :root[data-theme="light"] .btn.quiet, :root[data-theme="light"] .bar .theme-toggle { border-color: var(--line); }

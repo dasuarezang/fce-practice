@@ -3,6 +3,9 @@
   const { h } = FCE.dom;
   FCE.ui = FCE.ui || {};
 
+  // A long formula ("adjective/adverb") may wrap after a slash, not inside a word. <wbr> adds no text.
+  const breakable = (text) => text.split('/').map((part, i, all) => (i < all.length - 1 ? [part + '/', h('wbr')] : part)).flat();
+
   const SVG = 'http://www.w3.org/2000/svg';
 
   // Match with arrows: drag from a dot on the left card to a card on the right (mouse or touch).
@@ -29,7 +32,7 @@
       const rightCol = h('div', { class: 'match-col' });
       for (const l of q.left) {
         const dot = h('span', { class: 'dot', 'data-dot': l.id });
-        const card = h('div', { class: 'mcard left', 'data-left': l.id, tabindex: '0', role: 'button' }, h('span', null, l.text), dot);
+        const card = h('div', { class: 'mcard left', 'data-left': l.id, tabindex: '0', role: 'button' }, h('span', null, breakable(l.text)), dot);
         leftCards.set(l.id, card);
         leftDots.set(l.id, dot);
         card.addEventListener('click', () => {
@@ -45,7 +48,7 @@
       }
       for (const r of q.right) {
         const dot = h('span', { class: 'dot' });
-        const card = h('div', { class: 'mcard right', 'data-right': r.id, tabindex: '0', role: 'button' }, dot, h('span', null, r.text));
+        const card = h('div', { class: 'mcard right', 'data-right': r.id, tabindex: '0', role: 'button' }, dot, h('span', null, breakable(r.text)));
         rightCards.set(r.id, card);
         rightDots.set(r.id, dot);
         card.addEventListener('click', () => {

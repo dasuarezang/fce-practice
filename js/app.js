@@ -6,6 +6,7 @@
   const state = { name: 'home', params: {} };
   let screenEl;
   let backBtn;
+  let askLine; // the question under the name, only on the home page
 
   // Screens keep their params in memory; the hash only carries the screen name.
   function go(name, params) {
@@ -31,6 +32,7 @@
     }
     const screen = FCE.screens[state.name] ? state.name : 'home';
     backBtn.style.visibility = screen === 'home' ? 'hidden' : 'visible';
+    askLine.hidden = screen !== 'home';
     screenEl.className = 'screen';
     clear(screenEl);
     root.scrollTo(0, 0);
@@ -102,17 +104,19 @@
     }
     paintSound();
     backBtn = h('button', { class: 'theme-toggle home-btn', type: 'button', 'aria-label': 'Home', title: 'Home', onclick: () => go('home') }, FCE.dom.icon('home'));
+    askLine = h('span', { class: 'bar-ask' }, 'What are we practising today?');
     const bar = h('header', { class: 'bar glass' },
-      h('div', { class: 'bar-inner' }, backBtn, h('span', { class: 'bar-title' }, h('span', { class: 'bar-name' }, 'FCE Practice'), h('span', { class: 'bar-by' }, 'by DSA')), h('span', { class: 'bar-tools' }, soundBtn, themeBtn)));
+      h('div', { class: 'bar-inner' }, backBtn, h('span', { class: 'bar-title' }, h('span', { class: 'bar-name' }, 'FCE Practice'), askLine), h('span', { class: 'bar-tools' }, soundBtn, themeBtn)));
     screenEl = h('main', { class: 'screen', id: 'screen' });
     const foot = h('footer', { class: 'foot' },
-      h('div', { class: 'foot-inner glass' },
+      h('div', { class: 'foot-inner' },
         h('p', { class: 'foot-note' }, 'Independent, non-profit study resource based on personal class notes. Not affiliated with or endorsed by Cambridge University Press & Assessment.'),
         h('p', { class: 'foot-links' },
           h('button', { class: 'linklike help-link', type: 'button', onclick: () => go('help') },
             h('span', { class: 'help-mark', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17.2h.01"/></svg>' }),
             'How it works'),
-          h('a', { class: 'foot-by', href: 'https://dasuarezang.github.io/', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'by DSA (opens my CV website in a new tab)' }, 'by DSA'))));
+          h('a', { class: 'foot-by', href: 'https://dasuarezang.github.io/', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'by DSA (opens my CV website in a new tab)' },
+            h('span', { class: 'foot-logo', 'aria-hidden': 'true', html: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" rx="3.5" fill="#05070c"/><path fill="#60a5fa" d="M3 4h2v1h1v1h1v1h1v1H7v1H6v1H5v1H3v-1h1V9h1V8h1V7H5V6H4V5H3zM9 10h5v2H9z"/></svg>' }), 'by DSA'))));
     app.append(bar, screenEl, foot);
     pinBackground();
     root.addEventListener('hashchange', render);
