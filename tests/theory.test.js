@@ -48,8 +48,8 @@ test('tabla is an HTML table grouped by nota', () => {
 test('regla renders formula and every punto', () => {
   const s = FCE.temas[1].secciones.find((x) => x.id === 't1-present-perfect');
   const html = FCE.theory.render(s);
-  assert.ok(text(html).includes('have+been+verb-ing'));
-  assert.ok(html.includes('Emphasises the result.'));
+  assert.ok(text(html).includes('subject+have/has+been+verb-ing'));
+  assert.ok(html.includes('An action which is still in progress.'));
 });
 
 test('revisar does not change the visible theory text', () => {

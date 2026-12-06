@@ -36,25 +36,15 @@
     {
       id: 't1-pp-simple',
       titulo: 'Present Perfect Simple',
-      formula: 'have + past participle',
-      puntos: [
-        'Views the action as something permanent.',
-        'Emphasises the result.',
-        'ACTION IS FINISHED.',
-        'Focuses on HOW MANY TIMES an action has happened.',
-      ],
+      formula: 'subject + have/has + past participle',
+      puntos: ['A completed action which has a result in the present.'],
       fuente: 1,
     },
     {
       id: 't1-pp-continuous',
       titulo: 'Present Perfect Continuous',
-      formula: 'have + been + verb-ing',
-      puntos: [
-        'Views the action as temporary.',
-        'Emphasises the action itself.',
-        'ACTION IS IN PROGRESS.',
-        'Focuses on HOW LONG the action has been in progress.',
-      ],
+      formula: 'subject + have/has + been + verb-ing',
+      puntos: ['An action which is still in progress.'],
       fuente: 1,
     },
   ];

@@ -19,8 +19,8 @@ test('tema 1 spot values from the notes', () => {
   assert.strictEqual(byId('t1-adj-bossy').definicion, 'mandón');
   assert.strictEqual(byId('t1-dm-make-the-bed').verbo, 'make');
   assert.strictEqual(byId('t1-dm-make-the-bed').resto, 'the bed');
-  assert.strictEqual(byId('t1-pp-simple').puntos.length, 4);
-  assert.strictEqual(byId('t1-pp-continuous').formula, 'have + been + verb-ing');
+  assert.strictEqual(byId('t1-pp-simple').puntos.length, 1);
+  assert.strictEqual(byId('t1-pp-continuous').formula, 'subject + have/has + been + verb-ing');
   assert.strictEqual(byId('t1-anto-polite').negativo, 'impolite');
   assert.strictEqual(byId('t1-pv-make-it-up').definicion, 'invent; lie');
   assert.ok(!byId('t1-pv-make-it-up').revisar);
