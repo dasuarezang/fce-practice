@@ -110,7 +110,7 @@ test('unit 3 has one section per tense, and the uses are theory only', () => {
   assert.deepStrictEqual(t3.secciones.map((s) => s.titulo), ['Past Simple', 'Past Continuous', 'Used to', 'Used to / get used to / be used to', 'Prepositions of time: in, on, at', 'Past Perfect Simple', 'Past Perfect Continuous']);
   assert.ok(FCE.theory.render(t3.secciones[0]).includes('A sequence of actions, one after another'));
   const uses = t3.secciones.flatMap((s) => (s.usos || []).map((u) => u.uso));
-  assert.strictEqual(uses.length, 18);
+  assert.strictEqual(uses.length, 20);
   for (let seed = 1; seed <= 10; seed++) {
     for (const kind of ['kahoot', 'match', 'gapfill', 'reorder']) {
       const text = JSON.stringify(FCE.practice.build({ sectionIds: sectionIds('t3'), kind, length: 'all', seed }));

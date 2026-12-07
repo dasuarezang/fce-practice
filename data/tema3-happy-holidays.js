@@ -57,6 +57,10 @@
       U('Annoying repeated habits (with “always”)', 'He was always losing his keys.'),
       U("Plans that changed or didn't happen", 'I was going to call you, but I forgot.'),
     ],
+    usedTo: [
+      U('Past habits that you no longer have', 'I used to smoke.'),
+      U('Past states that are no longer true', 'There used to be a cinema here.'),
+    ],
     pastPerfect: [
       U('An action completed before another past action', 'When I arrived, the film had started.'),
       U('An action completed before a specific time in the past', 'By 2010, he had written three books.'),
@@ -70,15 +74,15 @@
     ],
   };
 
-  const tense = (id, titulo, prefix, uses) => ({
-    id: 't3-' + id, titulo, grupo: 'gramatica', tipo: 'estructura', soloHuecos: true, usos: uses,
+  const tense = (id, titulo, prefix, uses, intro) => ({
+    id: 't3-' + id, titulo, grupo: 'gramatica', tipo: 'estructura', soloHuecos: true, usos: uses, intro,
     items: formas.filter((f) => f.id.startsWith(`t3-form-${prefix}-`)),
   });
 
   const usedTo = [
     ['used-to', 'used to', 'solía (+ infinitive)'],
-    ['get-used-to', 'get used to', 'acostumbrarse (+ verb-ing)'],
-    ['be-used-to', 'be used to', 'estar acostumbrado (+ verb-ing)'],
+    ['get-used-to', 'get used to', 'acostumbrarse (+ verb-ing / noun)'],
+    ['be-used-to', 'be used to', 'estar acostumbrado (+ verb-ing / noun)'],
   ].map(([key, termino, definicion]) => ({ id: 't3-ut-' + key, termino, definicion, fuente: 1 }));
 
   // in / on / at: every example of the notes' three tables, under its category.
@@ -115,12 +119,16 @@
     id: 't3',
     titulo: '3. Happy Holidays',
     secciones: [
-      tense('past-simple', 'Past Simple', 'ps', usos.pastSimple),
+      tense('past-simple', 'Past Simple', 'ps', usos.pastSimple,
+        ["“be” does not use “did”: I was tired. / I wasn't tired. / Were you tired?"]),
       tense('past-continuous', 'Past Continuous', 'pc', usos.pastContinuous),
-      tense('used-to-forms', 'Used to', 'ut'),
+      tense('used-to-forms', 'Used to', 'ut', usos.usedTo),
       {
         id: 't3-used-to', titulo: 'Used to / get used to / be used to', grupo: 'gramatica', tipo: 'pares', items: usedTo,
-        intro: ["Negative of “used to”: subject + didn't use to + infinitive."],
+        intro: [
+          "Negative of “used to”: subject + didn't use to + infinitive.",
+          "“get used to” and “be used to” can also take a noun: I'm used to the noise.",
+        ],
       },
       {
         id: 't3-prepositions', titulo: 'Prepositions of time: in, on, at', grupo: 'gramatica', tipo: 'colocaciones', opciones: ['in', 'on', 'at'], items: prepositions,
