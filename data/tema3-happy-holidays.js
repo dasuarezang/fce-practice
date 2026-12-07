@@ -40,37 +40,30 @@
   ];
 
   // Uses of each tense: theory only, no questions are asked about them.
+  // One main idea per tense; S marks the special cases, shown apart as a note.
   const U = (uso, ejemplo) => ({ uso, ejemplo });
+  const S = (uso, ejemplo) => ({ uso, ejemplo, especial: true });
   const usos = {
     pastSimple: [
-      U('Completed actions at a specific time in the past', 'I visited London last year.'),
-      U('A sequence of actions, one after another', 'She got up, had a shower and left.'),
-      U('Past habits', 'I played football every Saturday as a child.'),
-      U('Past states', 'He lived in Madrid for five years.'),
-      U('A short action that interrupts a longer one', 'I was sleeping when the phone rang.'),
+      U('What happened: something finished in the past', 'I visited London last year.'),
     ],
     pastContinuous: [
-      U('An action in progress at a specific moment in the past', 'At 8pm I was having dinner.'),
-      U('A longer action interrupted by a shorter one', 'I was sleeping when the phone rang.'),
-      U('Two actions happening at the same time', 'While I was cooking, he was studying.'),
-      U('Setting the scene in a story', 'The sun was shining and the birds were singing.'),
-      U('Annoying repeated habits (with “always”)', 'He was always losing his keys.'),
-      U("Plans that changed or didn't happen", 'I was going to call you, but I forgot.'),
+      U('What was happening at that moment', 'At 8pm I was having dinner.'),
+      S('Annoying habits, with “always”', 'He was always losing his keys.'),
+      S("Plans that didn't happen", 'I was going to call you, but I forgot.'),
     ],
     usedTo: [
       U('Past habits that you no longer have', 'I used to smoke.'),
       U('Past states that are no longer true', 'There used to be a cinema here.'),
     ],
     pastPerfect: [
-      U('An action completed before another past action', 'When I arrived, the film had started.'),
-      U('An action completed before a specific time in the past', 'By 2010, he had written three books.'),
-      U('Experiences up to a moment in the past', 'I had never seen snow before that trip.'),
-      U('States that continued up to a moment in the past (with state verbs)', 'I had known her for years when she moved.'),
-      U('Third conditional and wishes about the past', 'If I had studied, I would have passed.'),
+      U('What had happened before another past moment', 'When I arrived, the film had started.'),
+      S('Third conditional and wishes about the past', 'If I had studied, I would have passed.'),
     ],
     pastPerfectContinuous: [
-      U('How long an action had been in progress before another past moment', 'I had been waiting for two hours when the bus arrived.'),
-      U('The cause of a past situation or result', 'He was tired because he had been running.'),
+      U('How long something had been happening before another past moment', 'I had been waiting for two hours when the bus arrived.'),
+      S('To explain a past result', 'He was tired because he had been running.'),
+      S('State verbs (know, like, be) use Past Perfect Simple instead', 'I had known her for years when she moved.'),
     ],
   };
 

@@ -51,9 +51,12 @@ body:has(.th-layout) { overflow-x: clip; }
 .t-signname { color: var(--sign); font-weight: 700; font-size: var(--text-s); margin-bottom: 6px; }
 
 /* Uses */
-.t-uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.t-uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
 .t-uses li { padding: 12px 14px; border-radius: 14px; background: var(--line); border-top: 3px solid var(--unit); }
 .t-use { font-weight: 600; line-height: 1.3; }
+.t-special { margin-top: 10px; padding: 10px 14px; border-left: 3px solid var(--unit); font-size: var(--text-s); }
+.t-special h5 { margin: 0 0 6px; font-size: var(--text-s); color: var(--muted); }
+.t-special ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
 /* Word pairs and opposites */
 .t-pairs { margin: 0; display: flex; flex-direction: column; }

@@ -31,7 +31,7 @@ test('a tense sentence says which use of the notes applies, the clue and the irr
   const v = FCE.feedback.build(q('gapfill', id, 'g' + n, { answers: ['flew'] }), false, 'fly');
   const [r] = v.rules;
   assert.strictEqual(r.topic, 'Past Simple (affirmative)');
-  assert.strictEqual(r.use, 'Completed actions at a specific time in the past');
+  assert.strictEqual(r.use, 'What happened: something finished in the past');
   assert.match(r.clue, /two days ago/);
   assert.strictEqual(r.verb, 'fly → flew → flown (irregular)');
   assert.strictEqual(text(v), 'They flew to Lisbon two days ago.');

@@ -119,13 +119,17 @@
       .join('');
   }
 
-  // Uses of a tense: shown with its forms, never asked.
+  // Uses of a tense: shown with its forms, never asked. Special cases go in a short note below.
   function usos(list) {
     if (!list || !list.length) return '';
-    const rows = list
+    const rows = (some) => some
       .map((u) => `<li><p class="t-use">${e(u.uso)}</p><p class="t-example">${e(u.ejemplo)}</p></li>`)
       .join('');
-    return `<h4 class="t-sub">When to use it</h4><ul class="t-uses">${rows}</ul>`;
+    const special = list.filter((u) => u.especial);
+    const note = special.length
+      ? `<aside class="t-special"><h5>Special cases</h5><ul>${rows(special)}</ul></aside>`
+      : '';
+    return `<h4 class="t-sub">When to use it</h4><ul class="t-uses">${rows(list.filter((u) => !u.especial))}</ul>${note}`;
   }
 
   const RENDERERS = { pares, antonimos, colocaciones, tabla, regla, estructura, verbos };
