@@ -94,9 +94,19 @@ body:has(.th-layout) { overflow-x: clip; }
 
 /* Rules compared side by side */
 .t-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.t-box { border-radius: 16px; padding: 14px; border: 2px solid var(--k1); }
-.t-box:nth-child(2) { border-color: var(--k3); }
-.t-box ul { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.t-box { --rule: var(--k1); border-radius: 16px; padding: 14px; border: 2px solid var(--rule); min-width: 0; }
+.t-box:nth-child(2) { --rule: var(--k3); }
+.t-box > ul:not(.t-forms) { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+/* A tense in a box: everything centred, and its idea in a band of the box's colour, level in both columns */
+/* Subgrid: title, each form and the idea share their rows with the box next to it */
+.t-tense { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; text-align: center; }
+.t-tense .t-forms { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.theory .t-tense h4, .t-tense h4 { color: var(--rule); font-size: var(--text-l); margin-bottom: 2px; }
+.t-tense .t-form { flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.t-tense .t-form > div { align-self: stretch; }
+.t-tense .t-blocks { justify-content: center; }
+.t-key { display: grid; place-content: center; padding: 16px 14px; border-radius: 12px; background: var(--rule); color: var(--card); font-size: var(--text-l); font-weight: 700; line-height: 1.3; text-wrap: balance; }
 
 /* Expressions grouped by what they are for */
 .t-purpose-group { margin-top: 20px; }

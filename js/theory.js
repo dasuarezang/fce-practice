@@ -77,14 +77,15 @@
     return `<table class="t-table t-compare"><thead><tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr></thead><tbody>${body}</tbody></table>`;
   }
 
-  // Two rules side by side, to compare them.
+  // Two rules side by side, to compare them. With forms (tenses) the idea closes the box as a coloured band.
   function regla(s) {
     const boxes = s.items
       .map((i) => {
-        const pts = i.puntos.map((p) => `<li>${e(p)}</li>`).join('');
         const ej = i.ejemplo ? `<p class="t-example">${e(i.ejemplo)}</p>` : '';
-        const shape = i.formas ? formas(i.formas) : blocks(i.formula);
-        return `<article class="t-box" data-item-id="${e(i.id)}"><h4>${e(i.titulo)}</h4>${shape}<ul>${pts}</ul>${ej}</article>`;
+        const body = i.formas
+          ? `${formas(i.formas)}${i.puntos.map((p) => `<p class="t-key">${e(p)}</p>`).join('')}`
+          : `${blocks(i.formula)}<ul>${i.puntos.map((p) => `<li>${e(p)}</li>`).join('')}</ul>`;
+        return `<article class="t-box${i.formas ? ' t-tense' : ''}" data-item-id="${e(i.id)}"><h4>${e(i.titulo)}</h4>${body}${ej}</article>`;
       })
       .join('');
     return `<div class="t-boxes">${boxes}</div>`;
