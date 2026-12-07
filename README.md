@@ -3,8 +3,9 @@
 Web para estudiar el temario de inglés del FCE (Cambridge First) con los apuntes de clase. Sin build ni dependencias: HTML, CSS y JavaScript puro.
 
 - Elige temas y subtemas, y practica con ejercicios tipo Kahoot, relacionar con flechas, rellenar huecos y ordenar palabras.
+- Tiempos verbales: solo rellenar huecos, escribiendo el verbo en el tiempo correcto (más de 30 frases por tiempo, en `data/tenses-*.js`). Aparte, el tipo **Structure** pide completar la estructura en afirmativa, negativa e interrogativa eligiendo cada pieza.
 - Tema 0 (Basics): los 102 verbos irregulares, con un ejercicio por verbo para colocar sus tres formas en columnas.
-- Además de los apuntes hay frases de práctica propias (`data/extra-*.js`) que rotan para no repetir siempre la misma pregunta. No salen en la teoría.
+- Además de los apuntes hay frases de práctica propias (`data/extra-*.js` y `data/tenses-*.js`) que rotan para no repetir siempre la misma pregunta. No salen en la teoría.
 - Consulta la teoría (tus apuntes en limpio) y mira en **My progress** qué has practicado.
 - El progreso se guarda solo en tu navegador (`localStorage`). En **My progress** puedes ver lo practicado y dominado por subtema, hacer copia (archivo o código corto), importarla en otro dispositivo (se fusiona, no borra) y reiniciar.
 - **Weak items** (tarjeta de la portada): mezcla lo que sigues fallando (fallado y no acertado dos veces seguidas después). Un test a medias se puede retomar desde la portada.

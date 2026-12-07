@@ -152,22 +152,6 @@
     ],
 
     // Present Perfect Simple vs Continuous
-    't1-pp-simple': [
-      'I {{have written}} (write) three emails this morning.|have been writing|am writing|write|@0 “three emails” counts how many; the emails are finished.',
-      'She {{has visited}} (visit) Japan twice.|has been visiting|is visiting|visits|@0 “twice” says how many times.',
-      'Look! I {{have cleaned}} (clean) the kitchen: it is spotless.|have been cleaning|am cleaning|had been cleaning|@0 The result matters: the kitchen is spotless.',
-      'How many cups of coffee {{have you had}} (you / have) today?|have you been having|are you having|do you have|@0 “How many cups” asks for a number.',
-      'We {{have known}} (know) each other since primary school.|have been knowing|are knowing|know|@0 “know” is a state verb, seen as permanent: no continuous form.',
-      'He {{has broken}} (break) his leg, so he cannot play.|has been breaking|is breaking|breaks|@0 The result matters: his leg is broken now.',
-    ],
-    't1-pp-continuous': [
-      'I {{have been waiting}} (wait) for you for over an hour!|have waited|am waiting|wait|@0 “for over an hour” says how long.',
-      'Your eyes are red. {{Have you been crying}} (you / cry)?|Have you cried|Do you cry|Had you cried|@0 The activity itself explains the red eyes.',
-      'It {{has been raining}} (rain) all day and it has not stopped yet.|has rained|rains|had rained|@0 “has not stopped yet”: the action is still in progress.',
-      'She {{has been studying}} (study) since 9 o’clock and she is still at it.|has studied|studies|is studying|@0 “she is still at it”: the action is still in progress.',
-      'My hands are dirty because I {{have been gardening}} (garden).|have gardened|garden|had gardened|@0 The activity itself explains the dirty hands.',
-      'How long {{have you been learning}} (you / learn) English?|have you learnt|are you learning|do you learn|@0 “How long” asks about duration.',
-    ],
 
     // Do or make (verb conjugated in the sentence)
     't1-dm-do-an-activity': ['In class today we {{did}} an activity in pairs.|made', 'The kids love {{doing}} an activity outdoors.|making'],

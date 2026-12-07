@@ -151,8 +151,9 @@
   gen.kahoot = function (entries, pool, rng, used) {
     const out = [];
     for (const entry of entries) {
+      if (entry.section.soloHuecos) continue; // tenses are only typed into gaps
       const tipo = entry.section.tipo;
-      const n = entry.section.soloFrases ? 0 : tipo === 'regla' ? entry.item.puntos.length : WAYS[tipo] || 0;
+      const n = tipo === 'regla' ? entry.item.puntos.length : WAYS[tipo] || 0;
       const variants = [];
       for (let way = 0; way < n; way++) variants.push({ vid: `${entry.item.id}:n${way}`, make: () => fromNotes(entry, pool, rng, way) });
       variants.push(...fromExtra(entry, pool, rng));

@@ -37,6 +37,21 @@
           p.yours ? h('p', { class: 'fb-yours' }, 'You chose: ', h('s', null, p.yours)) : null))));
   }
 
+  function forms(view) {
+    return [
+      h('p', { class: 'fb-topic' }, view.title),
+      h('ul', { class: 't-forms' }, view.forms.map((r) => {
+        const sign = FCE.theory.signs[r.signo];
+        return h('li', { class: 't-form t-' + r.signo },
+          h('span', { class: 't-sign', html: sign.svg }),
+          h('div', null,
+            h('p', { class: 't-signname' }, sign.label),
+            h('p', { class: 't-blocks' }, r.pieces.flatMap((p, i) => [i ? h('span', { class: 't-plus' }, '+') : null, h('span', { class: 't-block' }, p)])),
+          ));
+      })),
+    ];
+  }
+
   // view: see js/feedback.js. title: heading text; tail: extra element at the bottom (the Next button).
   FCE.ui.feedback = function (view, tail) {
     const { ok } = view;
@@ -44,7 +59,7 @@
       h('div', { class: 'fb-head' },
         h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, FCE.dom.icon(ok ? 'check' : 'cross')),
         h('h4', null, ok ? 'Correct' : 'Not quite')),
-      view.pairs ? pairs(view.pairs) : [
+      view.forms ? forms(view) : view.pairs ? pairs(view.pairs) : [
         ok
           ? (view.sentence ? null : row('right', 'Answer', view.correct))
           : h('div', { class: 'fb-rows' }, row('wrong', 'Your answer', view.given || 'No answer'), row('right', 'Correct answer', view.correct)),

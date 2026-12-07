@@ -27,18 +27,20 @@ test('a failed preposition shows both answers, the rule of the notes, its group 
 
 test('a tense sentence says which use of the notes applies, the clue and the irregular verb', () => {
   const id = 't3-form-ps-pos';
-  const v = FCE.feedback.build(q('kahoot', id, 'e2', { options: ['go', 'went'], answer: 1 }), false, 'go');
+  const n = FCE.gen.extraOf(entry(id).item).findIndex((x) => x.answers[0] === 'flew');
+  const v = FCE.feedback.build(q('gapfill', id, 'g' + n, { answers: ['flew'] }), false, 'fly');
   const [r] = v.rules;
   assert.strictEqual(r.topic, 'Past Simple (affirmative)');
   assert.strictEqual(r.use, 'Completed actions at a specific time in the past');
-  assert.match(r.clue, /last summer/);
-  assert.strictEqual(r.verb, 'go → went → been/gone (irregular)');
-  assert.strictEqual(text(v), 'They went to Italy last summer.');
+  assert.match(r.clue, /two days ago/);
+  assert.strictEqual(r.verb, 'fly → flew → flown (irregular)');
+  assert.strictEqual(text(v), 'They flew to Lisbon two days ago.');
 });
 
 test('a regular verb is explained as such', () => {
-  const v = FCE.feedback.build(q('kahoot', 't3-form-ps-pos', 'e1', { options: ['arrived'], answer: 0 }), true, 'arrived');
-  assert.strictEqual(v.rules[0].verb, 'arrive → arrived (regular, -ed)');
+  const n = FCE.gen.extraOf(entry('t3-form-ps-pos').item).findIndex((x) => x.answers[0] === 'reached');
+  const v = FCE.feedback.build(q('gapfill', 't3-form-ps-pos', 'g' + n, { answers: ['reached'] }), true, 'reached');
+  assert.strictEqual(v.rules[0].verb, 'reach → reached (regular, -ed)');
 });
 
 test('every tense and present perfect sentence is tagged with a clue and a real use', () => {
@@ -48,7 +50,6 @@ test('every tense and present perfect sentence is tagged with a clue and a real 
     const list = section.id === 't1-present-perfect' ? item.puntos : section.usos;
     const whys = FCE.gen.extraOf(item).map((x) => x.why);
     if (tense) {
-      whys.push(item.porque);
       for (const s of (FCE.extraReorder || {})[item.id] || []) whys.push(FCE.gen.parseWhy(s.split('|')[1]));
     }
     for (const w of whys) {

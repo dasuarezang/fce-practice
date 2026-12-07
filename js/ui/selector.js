@@ -7,7 +7,7 @@
     ['gramatica', 'Grammar'],
     ['expressions', 'Expressions'],
   ];
-  const KIND_LABELS = { mixto: 'Mixed', kahoot: 'Kahoot', match: 'Match', gapfill: 'Gap-fill', reorder: 'Reorder', columns: 'Verb forms' };
+  const KIND_LABELS = { mixto: 'Mixed', kahoot: 'Kahoot', match: 'Match', gapfill: 'Gap-fill', reorder: 'Reorder', columns: 'Verb forms', forms: 'Structure' };
   const LENGTHS = [[10, '10'], [20, '20'], ['all', 'All']];
 
   // Selector: subtopic tiles on the left, a sticky "Your practice" panel on the right (bottom bar on phones).
@@ -75,7 +75,7 @@
         // The irregular verbs have their own exercise: offer only what applies to the selection.
         ...Object.keys(KIND_LABELS).filter((k) => {
           if (k === 'mixto') return true;
-          if (k === 'columns') return available.includes(k);
+          if (k === 'columns' || k === 'forms') return available.includes(k);
           return !(available.length === 1 && available[0] === 'columns');
         }).map((k) => {
           const enabled = k === 'mixto' ? available.length > 0 : available.includes(k);
@@ -151,7 +151,9 @@
             const tile = h('label', { class: 'sel-tile' },
               input,
               h('span', { class: 'sel-title' }, s.titulo),
-              h('span', { class: 'sel-meta' }, `${s.items.length} ${s.items.length === 1 ? 'item' : 'items'}`),
+              h('span', { class: 'sel-meta' }, s.soloHuecos
+                ? `${s.items.reduce((a, i) => a + FCE.gen.extraOf(i).length, 0)} sentences`
+                : `${s.items.length} ${s.items.length === 1 ? 'item' : 'items'}`),
               h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, FCE.dom.icon('check')));
             inputs.set(s.id, input);
             tiles.set(s.id, tile);

@@ -5,53 +5,38 @@
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   // signo: affirmative (pos), negative (neg) or question (q), from the end of the key
-  const F = (key, fuente, proposito, formula, ejemplo, hueco) => ({ id: 't3-form-' + key, signo: key.split('-')[1], proposito, formula, ejemplo, hueco, fuente, porque: porque['t3-form-' + key] });
-  // Why the notes' example takes that tense: "@<index of the use> clue".
-  const porque = {
-    't3-form-ps-pos': "@0 “last year” is a finished time.",
-    't3-form-ps-neg': "@0 “last year” is a finished time.",
-    't3-form-ps-q': "@0 “last year” is a finished time.",
-    't3-form-pc-pos': "@0 “at 8pm” is a specific moment: dinner was in progress.",
-    't3-form-pc-neg': "@0 “at 8pm” is a specific moment in the past.",
-    't3-form-pc-q': "@0 “at 8pm” is a specific moment in the past.",
-    't3-form-ut-pos': "@ “every Saturday” was a habit that is no longer true.",
-    't3-form-ut-neg': "@ A past habit. After “didn't” it is “use”, without -d.",
-    't3-form-pp-pos': "@0 Completed before another past moment.",
-    't3-form-pp-neg': "@0 Not completed before another past moment.",
-    't3-form-pp-q': "@0 It asks if it was completed before another past moment.",
-    't3-form-ppc-pos': "@0 It focuses on how long, up to another past moment.",
-    't3-form-ppc-neg': "@0 It focuses on the activity up to another past moment.",
-    't3-form-ppc-q': "@0 It asks about the activity up to another past moment.",
-  };
+  const F = (key, fuente, proposito, formula, ejemplo) => ({ id: 't3-form-' + key, signo: key.split('-')[1], proposito, formula, ejemplo, fuente });
   const formas = [
     F('ps-pos', 1, 'Past Simple: affirmative', 'subject + regular verb-ed / irregular verb',
-      'I visited London last year.', 'I {{visited}} (visit) London last year.'),
+      'I visited London last year.'),
     F('ps-neg', 1, 'Past Simple: negative', "subject + didn't + infinitive",
-      "I didn't visit London last year.", "I {{didn't visit}} (not / visit) London last year."),
-    F('ps-q', 1, 'Past Simple: question', 'Did + subject + verb …?',
-      'Did you visit London last year?', '{{Did}} you {{visit}} (visit) London last year?'),
+      "I didn't visit London last year."),
+    F('ps-q', 1, 'Past Simple: question', 'Did + subject + infinitive?',
+      'Did you visit London last year?'),
     F('pc-pos', 1, 'Past Continuous: affirmative', 'subject + was/were + verb-ing',
-      'I was having dinner at 8pm.', 'I {{was having}} (have) dinner at 8pm.'),
+      'I was having dinner at 8pm.'),
     F('pc-neg', 1, 'Past Continuous: negative', "subject + wasn't/weren't + verb-ing",
-      "I wasn't having dinner at 8pm.", "I {{wasn't having}} (not / have) dinner at 8pm."),
-    F('pc-q', 1, 'Past Continuous: question', 'Was/Were + subject + verb-ing …?',
-      'Were you having dinner at 8pm?', '{{Were}} you {{having}} (have) dinner at 8pm?'),
+      "I wasn't having dinner at 8pm."),
+    F('pc-q', 1, 'Past Continuous: question', 'Was/Were + subject + verb-ing?',
+      'Were you having dinner at 8pm?'),
     F('ut-pos', 1, 'Used to: affirmative', 'subject + used to + infinitive',
-      'I used to play football every Saturday.', 'I {{used to play}} (play) football every Saturday.'),
+      'I used to play football every Saturday.'),
     F('ut-neg', 1, 'Used to: negative', "subject + didn't use to + infinitive",
-      "I didn't use to play football.", "I {{didn't use to play}} (not / play) football."),
+      "I didn't use to play football."),
+    F('ut-q', 1, 'Used to: question', 'Did + subject + use to + infinitive?',
+      'Did you use to play football?'),
     F('pp-pos', 3, 'Past Perfect Simple: affirmative', 'subject + had + past participle',
-      'She had finished.', 'She {{had finished}} (finish).'),
+      'She had finished.'),
     F('pp-neg', 3, 'Past Perfect Simple: negative', "subject + hadn't + past participle",
-      "She hadn't finished.", "She {{hadn't finished}} (not / finish)."),
+      "She hadn't finished."),
     F('pp-q', 3, 'Past Perfect Simple: question', 'Had + subject + past participle?',
-      'Had she finished?', '{{Had}} she {{finished}} (finish)?'),
+      'Had she finished?'),
     F('ppc-pos', 3, 'Past Perfect Continuous: affirmative', 'subject + had been + verb-ing',
-      'She had been working.', 'She {{had been working}} (work).'),
+      'She had been working.'),
     F('ppc-neg', 3, 'Past Perfect Continuous: negative', "subject + hadn't been + verb-ing",
-      "She hadn't been working.", "She {{hadn't been working}} (not / work)."),
+      "She hadn't been working."),
     F('ppc-q', 3, 'Past Perfect Continuous: question', 'Had + subject + been + verb-ing?',
-      'Had she been working?', '{{Had}} she {{been working}} (work)?'),
+      'Had she been working?'),
   ];
 
   // Uses of each tense: theory only, no questions are asked about them.
@@ -86,7 +71,7 @@
   };
 
   const tense = (id, titulo, prefix, uses) => ({
-    id: 't3-' + id, titulo, grupo: 'gramatica', tipo: 'estructura', usos: uses,
+    id: 't3-' + id, titulo, grupo: 'gramatica', tipo: 'estructura', soloHuecos: true, usos: uses,
     items: formas.filter((f) => f.id.startsWith(`t3-form-${prefix}-`)),
   });
 

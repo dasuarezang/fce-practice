@@ -83,7 +83,8 @@
       .map((i) => {
         const pts = i.puntos.map((p) => `<li>${e(p)}</li>`).join('');
         const ej = i.ejemplo ? `<p class="t-example">${e(i.ejemplo)}</p>` : '';
-        return `<article class="t-box" data-item-id="${e(i.id)}"><h4>${e(i.titulo)}</h4>${blocks(i.formula)}<ul>${pts}</ul>${ej}</article>`;
+        const shape = i.formas ? formas(i.formas) : blocks(i.formula);
+        return `<article class="t-box" data-item-id="${e(i.id)}"><h4>${e(i.titulo)}</h4>${shape}<ul>${pts}</ul>${ej}</article>`;
       })
       .join('');
     return `<div class="t-boxes">${boxes}</div>`;
@@ -94,7 +95,8 @@
     const rows = items
       .map((i) => {
         const sign = SIGNS[i.signo];
-        return `<li class="t-form t-${i.signo}" data-item-id="${e(i.id)}"><span class="t-sign">${sign.svg}</span><div><p class="t-signname">${sign.label}</p>${blocks(i.formula)}<p class="t-example">${e(i.ejemplo)}</p></div></li>`;
+        const id = i.id ? ` data-item-id="${e(i.id)}"` : '';
+        return `<li class="t-form t-${i.signo}"${id}><span class="t-sign">${sign.svg}</span><div><p class="t-signname">${sign.label}</p>${blocks(i.formula)}<p class="t-example">${e(i.ejemplo)}</p></div></li>`;
       })
       .join('');
     return `<ul class="t-forms">${rows}</ul>`;
@@ -136,5 +138,5 @@
     return `<section class="t-section" data-section-id="${e(section.id)}"><h3>${e(section.titulo)}</h3>${intro}${body}${usos(section.usos)}</section>`;
   }
 
-  FCE.theory = { render, escape };
+  FCE.theory = { render, escape, signs: SIGNS };
 })(globalThis);

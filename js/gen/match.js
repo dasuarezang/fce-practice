@@ -82,7 +82,7 @@
     const n = size || 5;
     const bySection = new Map();
     for (const e of entries) {
-      if (!SUPPORTED.includes(e.section.tipo) || e.section.soloFrases) continue;
+      if (!SUPPORTED.includes(e.section.tipo) || e.section.soloHuecos) continue;
       if (!bySection.has(e.section.id)) bySection.set(e.section.id, { section: e.section, items: [] });
       bySection.get(e.section.id).items.push(e.item);
     }

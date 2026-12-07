@@ -1,6 +1,6 @@
 (function (root) {
   const FCE = (root.FCE = root.FCE || {});
-  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder', 'columns'];
+  const KINDS = ['kahoot', 'match', 'gapfill', 'reorder', 'columns', 'forms'];
 
   function itemsOf(sectionIds) {
     const wanted = new Set(sectionIds);
@@ -16,8 +16,8 @@
   // Kinds an item can really produce: its tipo's kinds, plus gap-fill / reorder for rules whose
   // example sentence is complete (a rule without an example only supports kahoot and match).
   function kindsOf(e) {
-    // soloFrases: the notes' points are theory only; it is practised with sentences.
-    if (e.section.soloFrases) return ['kahoot', 'gapfill'];
+    // soloHuecos (the tenses): only typing the verb into a sentence.
+    if (e.section.soloHuecos) return ['gapfill'];
     const kinds = FCE.gen.SUPPORT[e.section.tipo].slice();
     if (e.section.tipo === 'regla') {
       if (e.item.hueco) kinds.push('gapfill');
@@ -63,6 +63,24 @@
     return assigned;
   }
 
+  // A short practice with tenses in it: the subtopics take turns, so the many sentences of one do not
+  // crowd out the rest. Tense sentences keep their order (least seen first).
+  function takeTurns(questions, entries, length, rng) {
+    const sectionOf = new Map(entries.map((e) => [e.item.id, e.section]));
+    const buckets = new Map();
+    for (const q of questions) {
+      const section = sectionOf.get(q.itemIds[0]);
+      if (!buckets.has(section)) buckets.set(section, []);
+      buckets.get(section).push(q);
+    }
+    const queues = rng.shuffle([...buckets]).map(([section, list]) => (section.soloHuecos ? list.slice() : rng.shuffle(list)));
+    const out = [];
+    while (out.length < length && queues.some((list) => list.length)) {
+      for (const list of queues) if (list.length && out.length < length) out.push(list.shift());
+    }
+    return rng.shuffle(out);
+  }
+
   function build(opts) {
     const rng = FCE.rng.make(opts.seed === undefined ? Date.now() : opts.seed);
     const entries = opts.itemIds
@@ -75,8 +93,9 @@
     } else {
       questions = generate(opts.kind, entries, rng, opts.used);
     }
-    questions = rng.shuffle(questions);
-    return opts.length === 'all' || !opts.length ? questions : questions.slice(0, opts.length);
+    if (opts.length === 'all' || !opts.length) return rng.shuffle(questions);
+    if (entries.some((e) => e.section.soloHuecos)) return takeTurns(questions, entries, opts.length, rng);
+    return rng.shuffle(questions).slice(0, opts.length);
   }
 
   function kindsFor(sectionIds) {
@@ -86,10 +105,10 @@
   }
 
   // A structure (Comparison expressions) must be explained before it is asked: the structure entries
-  // a question is about (empty when it is not about any).
+  // a question is about (empty when it is not about any). Tenses are never explained: that is Theory.
   function teachEntries(q) {
     const ids = new Set(q.itemIds);
-    return FCE.gen.allEntries().filter((e) => e.section.tipo === 'estructura' && ids.has(e.item.id));
+    return FCE.gen.allEntries().filter((e) => e.section.tipo === 'estructura' && !e.section.soloHuecos && ids.has(e.item.id));
   }
 
   FCE.practice = { build, itemsOf, kindsFor, teachEntries, KINDS };

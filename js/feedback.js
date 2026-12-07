@@ -168,6 +168,8 @@
   // given: what was answered (text; for match, left id -> right id); null if nothing was.
   function build(q, ok, given) {
     if (q.kind === 'match') return matchView(q, ok, given);
+    // The right structures are the whole correction: shown as in Theory.
+    if (q.kind === 'forms') return { ok, title: q.title, forms: q.rows, rules: [] };
     const entry = lookup(q.itemIds[0]);
     const answer = answerOf[q.kind](q);
     if (!entry) return { ok, correct: answer, given: ok ? '' : given || '', sentence: null, rules: [], note: q.explain || '' };

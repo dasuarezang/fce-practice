@@ -10,8 +10,9 @@
     require('./extra-t2.js');
     require('./extra-t3.js');
     require('./extra-more.js');
-    require('./extra-tenses-a.js');
-    require('./extra-tenses-b.js');
+    require('./tenses-present-perfect.js');
+    require('./tenses-past.js');
+    require('./tenses-past-perfect.js');
     require('./extra-vocab-a.js');
     require('./extra-vocab-b.js');
     require('./extra-vocab-c.js');

@@ -59,7 +59,7 @@
 .gap-line { font-size: var(--text-xl); line-height: 1.7; margin-bottom: 22px; overflow-wrap: anywhere; }
 .gap-input {
   font: inherit;
-  width: min(100%, 14ch);
+  width: min(100%, 18ch);
   min-width: 6ch;
   border: 0;
   border-bottom: 3px solid var(--link);
@@ -163,3 +163,14 @@
 .col-slot .chip { max-width: 100%; overflow-wrap: anywhere; padding: 9px 8px; }
 
 @media (max-width: 420px) { .col-slot .chip { font-size: var(--text-s); padding: 9px 5px; } .col-slot { padding: 8px 2px; } }
+
+/* Structure: the blocks of Theory, empty and to be chosen */
+.t-select {
+  font: inherit; font-size: var(--text-s); font-weight: 600; color: var(--text); max-width: 100%; min-width: 6ch; min-height: 36px;
+  padding: 4px 8px; border-radius: 8px; border: 2px dashed var(--muted); background: var(--card); cursor: pointer;
+}
+.t-select.filled { border-style: solid; border-color: transparent; background-color: var(--mark); }
+.t-select option { background: var(--card); color: var(--text); }
+.t-select.right { border: 2px solid var(--ok); background-color: var(--ok-bg); }
+.t-select.wrong { border: 2px solid var(--bad); background-color: var(--bad-bg); }
+.t-select:disabled { opacity: 1; cursor: default; }

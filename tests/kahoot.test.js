@@ -13,7 +13,7 @@ const ofSection = (id) => all().filter((e) => e.section.id === id);
 const pool = (tipo) => all().filter((e) => e.section.tipo === tipo);
 
 test('allEntries flattens every item with its section', () => {
-  assert.strictEqual(all().length, 256);
+  assert.strictEqual(all().length, 257);
   assert.ok(all().every((e) => e.item && e.section && e.section.items.includes(e.item)));
 });
 
@@ -82,8 +82,9 @@ test('antonimos, tabla, regla and estructura questions have a correct answer in 
 
 test('estructura question prompts with the example, so shared purposes are not ambiguous', () => {
   const entries = ofSection('t2-expressions');
-  const qs = FCE.gen.kahoot(entries, pool('estructura'), FCE.rng.make(3));
-  const byFar = qs.find((q) => q.itemIds[0] === 't2-expr-by-far');
+  // Which of the two ways is asked depends on the random source: take the first seed that asks by example.
+  const ask = (seed) => FCE.gen.kahoot(entries, pool('estructura'), FCE.rng.make(seed)).find((q) => q.itemIds[0] === 't2-expr-by-far');
+  const byFar = Array.from({ length: 40 }, (_, i) => ask(i + 1)).find((q) => q.prompt.startsWith('Which structure is used in'));
   assert.ok(byFar.prompt.includes("This restaurant's pizza is by far"));
   assert.strictEqual(byFar.options[byFar.answer], 'by far + superlative');
 });

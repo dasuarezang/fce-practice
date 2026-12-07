@@ -13,7 +13,7 @@ module.exports = {
   't2-expressions': 11,
   't3-past-simple': 3,
   't3-past-continuous': 3,
-  't3-used-to-forms': 2,
+  't3-used-to-forms': 3,
   't3-used-to': 3,
   't3-prepositions': 38,
   't3-past-perfect': 3,

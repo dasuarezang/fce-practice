@@ -28,8 +28,8 @@ test('a finished, malformed or tampered snapshot is ignored', () => {
   s.submit(true);
   FCE.saved.save(s.snapshot()); // pos === length: nothing to resume
   assert.strictEqual(FCE.saved.load(), null);
-  localStorage.setItem('fce.session.v1', '{not json');
+  localStorage.setItem('fce.session.v2', '{not json');
   assert.strictEqual(FCE.saved.load(), null);
-  localStorage.setItem('fce.session.v1', JSON.stringify({ questions: [{ kind: 'bogus', itemIds: [] }], queue: [], pos: 0 }));
+  localStorage.setItem('fce.session.v2', JSON.stringify({ questions: [{ kind: 'bogus', itemIds: [] }], queue: [], pos: 0 }));
   assert.strictEqual(FCE.saved.load(), null);
 });

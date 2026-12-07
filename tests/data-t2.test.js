@@ -15,7 +15,7 @@ test('all temas pass validation against the full inventory', () => {
 
 test('tema 2 title and total item count', () => {
   assert.strictEqual(t2().titulo, '2. Leisure and Pleasure');
-  assert.strictEqual(temas().flatMap(items).length, 256);
+  assert.strictEqual(temas().flatMap(items).length, 257);
 });
 
 test('tema 2 spot values from the notes', () => {

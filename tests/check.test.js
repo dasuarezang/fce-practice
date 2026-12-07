@@ -8,10 +8,10 @@ require('../js/theory.js');
 const { check } = require('../tools/check.js');
 const FCE = globalThis.FCE;
 
-test('check on real data has no failures and counts 256 items', () => {
+test('check on real data has no failures and counts 257 items', () => {
   const r = check();
   assert.deepStrictEqual(r.errors, []);
-  assert.strictEqual(r.count, 256);
+  assert.strictEqual(r.count, 257);
   assert.deepStrictEqual(r.warnings, []); // nothing left to confirm against the notebook
 });
 

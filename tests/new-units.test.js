@@ -119,8 +119,8 @@ test('unit 3 has one section per tense, and the uses are theory only', () => {
   }
 });
 
-test('unit 3 supports the four classic exercise types', () => {
-  assert.deepStrictEqual(FCE.practice.kindsFor(sectionIds('t3')), ['kahoot', 'match', 'gapfill', 'reorder']);
+test('unit 3 offers multiple choice, match, gap-fill and structure (reorder was only for tenses)', () => {
+  assert.deepStrictEqual(FCE.practice.kindsFor(sectionIds('t3')), ['kahoot', 'match', 'gapfill', 'forms']);
 });
 
 test('prepositions offer in, on and at', () => {
@@ -132,9 +132,8 @@ test('prepositions offer in, on and at', () => {
 test('typed answers accept long forms and curly apostrophes', () => {
   const q = { answers: ["didn't visit", 'did not visit'] };
   assert.ok(FCE.gen.matches(q, 'didn’t visit'));
-  const used = (vid) => (vid.endsWith(':f0') ? 0 : 1);
-  const [built] = FCE.gen.gapfill([byId('t3-form-ps-neg')], entries(), FCE.rng.make(1), used);
-  assert.ok(FCE.gen.matches(built, 'did not visit'));
+  const built = FCE.gen.gapfill([byId('t3-form-ps-neg')], entries(), FCE.rng.make(1));
+  assert.ok(FCE.gen.matches(built.find((x) => x.text.startsWith('I ___ (not / sleep)')), 'did not sleep'));
 });
 
 test('the store counts what has been shown and forgets it on reset', () => {
@@ -158,9 +157,9 @@ test('no item runs short: several different questions for every item and exercis
     return seen.size;
   };
   for (const { item, section } of entries()) {
-    if (section.tipo === 'verbos') continue;
+    if (section.tipo === 'verbos' || section.soloHuecos) continue; // tenses: tests/tenses.test.js
     assert.ok(distinct(item, 'kahoot') >= 5, item.id + ' kahoot ' + distinct(item, 'kahoot'));
-    if (section.id !== 't1-present-perfect') assert.ok(distinct(item, 'gapfill') >= 4, item.id + ' gapfill ' + distinct(item, 'gapfill'));
+    assert.ok(distinct(item, 'gapfill') >= 4, item.id + ' gapfill ' + distinct(item, 'gapfill'));
     if (section.tipo === 'estructura' || section.id === 't2-ed-ing') assert.ok(distinct(item, 'reorder') >= 3, item.id + ' reorder ' + distinct(item, 'reorder'));
   }
 });

@@ -37,6 +37,11 @@
       id: 't1-pp-simple',
       titulo: 'Present Perfect Simple',
       formula: 'subject + have/has + past participle',
+      formas: [
+        { signo: 'pos', formula: 'subject + have/has + past participle', ejemplo: 'I have finished.' },
+        { signo: 'neg', formula: "subject + haven't/hasn't + past participle", ejemplo: "I haven't finished." },
+        { signo: 'q', formula: 'Have/Has + subject + past participle?', ejemplo: 'Have you finished?' },
+      ],
       puntos: ['A completed action which has a result in the present.'],
       fuente: 1,
     },
@@ -44,6 +49,11 @@
       id: 't1-pp-continuous',
       titulo: 'Present Perfect Continuous',
       formula: 'subject + have/has + been + verb-ing',
+      formas: [
+        { signo: 'pos', formula: 'subject + have/has + been + verb-ing', ejemplo: 'I have been working.' },
+        { signo: 'neg', formula: "subject + haven't/hasn't + been + verb-ing", ejemplo: "I haven't been working." },
+        { signo: 'q', formula: 'Have/Has + subject + been + verb-ing?', ejemplo: 'Have you been working?' },
+      ],
       puntos: ['An action which is still in progress.'],
       fuente: 1,
     },
@@ -66,7 +76,7 @@
       { id: 't1-phrasal', titulo: 'Phrasal verbs', grupo: 'vocabulario', tipo: 'pares', items: phrasal },
       { id: 't1-adjetivos', titulo: 'Adjectives', grupo: 'vocabulario', tipo: 'pares', items: adjetivos },
       { id: 't1-antonimos', titulo: '+ Adjective : − Adjective', grupo: 'vocabulario', tipo: 'antonimos', items: antonimos },
-      { id: 't1-present-perfect', titulo: 'Present Perfect Simple vs Continuous', grupo: 'gramatica', tipo: 'regla', soloFrases: true, items: presentPerfect },
+      { id: 't1-present-perfect', titulo: 'Present Perfect Simple vs Continuous', grupo: 'gramatica', tipo: 'regla', soloHuecos: true, items: presentPerfect },
       { id: 't1-do-make', titulo: 'Do or Make', grupo: 'vocabulario', tipo: 'colocaciones', items: doMake },
     ],
   });

@@ -78,6 +78,17 @@
     return out;
   }
 
+  // "have lost" is also right written as "'ve lost" (has -> 's, had -> 'd).
+  const SHORT = { have: "'ve", has: "'s", had: "'d" };
+  function shortForms(list) {
+    const out = list.slice();
+    for (const a of list) {
+      const short = a.replace(/^(have|has|had) /i, (_, aux) => SHORT[aux.toLowerCase()] + ' ');
+      if (short !== a) out.push(short);
+    }
+    return out;
+  }
+
   function fromExtra(entry) {
     const { item: it, section } = entry;
     const out = [];
@@ -91,7 +102,7 @@
         : x.wrong.length ? [x.answers[0], ...x.wrong].sort() : section.opciones.slice();
       out.push({
         vid: `${it.id}:g${i}`,
-        make: () => q(it, x.text + hint, longForms(x.answers), `${x.full}\n${gen.summary(entry)}`, options),
+        make: () => q(it, x.text + hint, shortForms(longForms(x.answers)), `${x.full}\n${gen.summary(entry)}`, options),
       });
     });
     return out;
@@ -131,13 +142,21 @@
   // notes give for the item, picked in rotation among the notes and the extra sentences.
   gen.gapfill = function (entries, pool, rng, used) {
     const out = [];
+    const tenses = new Map(); // sectionId -> its sentences
     for (const entry of entries) {
+      if (entry.section.soloHuecos) {
+        if (!tenses.has(entry.section.id)) tenses.set(entry.section.id, []);
+        tenses.get(entry.section.id).push(...fromExtra(entry));
+        continue;
+      }
       const notes = fromNotes(entry);
       if (!rng) { out.push(...notes); continue; }
       const variants = notes.map((question, i) => ({ vid: `${entry.item.id}:f${i}`, make: () => question }));
       variants.push(...fromExtra(entry));
       out.push(...gen.pickVariants(variants, notes.length || 1, rng, used));
     }
+    // Tenses: every sentence is a question of its own, the least seen first.
+    if (rng) for (const list of tenses.values()) out.push(...gen.pickVariants(list, list.length, rng, used));
     return out;
   };
 })(globalThis);

@@ -42,7 +42,7 @@ function validate(temas, inventory) {
         if (seenIds.has(item.id)) errors.push(`duplicate id ${item.id}`);
         seenIds.add(item.id);
         if (empty(item.fuente)) errors.push(`item ${item.id}: missing fuente`);
-        for (const f of fields) if (empty(item[f])) errors.push(`item ${item.id}: missing ${f}`);
+        for (const f of fields) if (!(f === 'hueco' && sec.soloHuecos) && empty(item[f])) errors.push(`item ${item.id}: missing ${f}`);
         const allowed = sec.opciones || ['do', 'make'];
         if (sec.tipo === 'colocaciones' && !empty(item.verbo) && !allowed.includes(item.verbo)) {
           errors.push(`item ${item.id}: verbo must be ${allowed.join(' or ')}, got "${item.verbo}"`);

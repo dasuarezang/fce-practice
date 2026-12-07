@@ -31,7 +31,7 @@ test('mixto over all sections uses all five kinds', () => {
 test('mixto covers every selected item at least once', () => {
   const qs = FCE.practice.build({ sectionIds: ALL, kind: 'mixto', length: 'all', seed: 4 });
   const seen = new Set(qs.flatMap((q) => q.itemIds));
-  assert.strictEqual(seen.size, 256);
+  assert.strictEqual(seen.size, 257);
 });
 
 test('a kind a section does not support skips that section', () => {
@@ -59,7 +59,7 @@ test('Present Perfect is never asked by description, only with sentences', () =>
   for (let seed = 1; seed <= 40; seed++) {
     for (const kind of ['mixto', 'kahoot', 'match']) {
       for (const q of FCE.practice.build({ sectionIds: ['t1-present-perfect'], kind, length: 'all', seed })) {
-        assert.ok(q.kind === 'kahoot' || q.kind === 'gapfill', q.kind);
+        assert.strictEqual(q.kind, 'gapfill');
         assert.ok((q.prompt || q.text).includes('___'), q.prompt || q.text);
       }
     }
@@ -78,7 +78,7 @@ test('mixto can use gap-fill and reorder on the -ed/-ing rules now that their ex
 
 test('teachEntries finds the structures a question is about, and nothing for other kinds', () => {
   const E = require('../data/index.js') && globalThis.FCE;
-  const structure = E.gen.allEntries().find((e) => e.section.tipo === 'estructura');
+  const structure = E.gen.allEntries().find((e) => e.section.tipo === 'estructura' && !e.section.soloHuecos);
   const other = E.gen.allEntries().find((e) => e.section.tipo === 'pares');
   assert.deepStrictEqual(E.practice.teachEntries({ itemIds: [structure.item.id] }).map((e) => e.item.id), [structure.item.id]);
   assert.deepStrictEqual(E.practice.teachEntries({ itemIds: [other.item.id] }), []);

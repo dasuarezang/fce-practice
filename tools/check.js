@@ -32,8 +32,8 @@ function check(opts) {
         count++;
         if (!html.includes(`data-item-id="${item.id}"`)) errors.push(`item ${item.id}: missing from theory output`);
         const kinds = kindsByItem.get(item.id) || new Set();
-        // The irregular verbs have one exercise on purpose.
-        if (kinds.size < (section.tipo === 'verbos' ? 1 : 2)) errors.push(`item ${item.id}: only ${kinds.size} exercise kind(s) (${[...kinds].join(', ') || 'none'}), need at least 2`);
+        // The irregular verbs and the tenses have one exercise on purpose.
+        if (kinds.size < (section.tipo === 'verbos' || section.soloHuecos ? 1 : 2)) errors.push(`item ${item.id}: only ${kinds.size} exercise kind(s) (${[...kinds].join(', ') || 'none'}), need at least 2`);
       }
     }
   }

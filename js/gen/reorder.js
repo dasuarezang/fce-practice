@@ -14,6 +14,7 @@
   gen.reorder = function (entries, pool, rng, used) {
     const out = [];
     for (const { item: it, section } of entries) {
+      if (section.soloHuecos) continue;
       if (section.tipo !== 'estructura' && !(section.tipo === 'regla' && it.ejemplo)) continue;
       if (!it.ejemplo || it.ejemplo.includes('…')) continue; // never build exercises on illegible text
       // One sentence per item, in rotation between the notes' example and the extra ones.

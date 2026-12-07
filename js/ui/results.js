@@ -36,11 +36,9 @@
       return;
     }
     const summary = data.summary;
-    const questions = (params && params.questions) || [];
     el.classList.add('wide');
     const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
-    const wrong = new Set(summary.wrongItemIds);
-    const failedQs = questions.filter((q) => q.itemIds.some((id) => wrong.has(id)));
+    const failedQs = ((params && params.log) || []).filter((x) => !x.ok).map((x) => x.q);
     if (fresh && FCE.sound) FCE.sound.play(pct >= PASS ? 'pass' : 'fail');
     const wrongCount = summary.total - summary.correct;
 
