@@ -8,10 +8,10 @@
   // ---- Past Simple
   extra['t3-form-ps-pos'] = [
     "We {{bought}} (buy) a new sofa last weekend.|@0 “last weekend” is a finished time.",
-    "She {{got}} (get) up, had a shower and left the house.|@1 One action after another.",
+    "She {{paid}} (pay) the driver, grabbed her suitcase and ran into the airport.|@1 One action after another.",
     "My grandparents {{met}} (meet) in 1965.|@0 “in 1965” is a finished time.",
-    "He {{lived}} (live) in Madrid for five years, and then he moved to Rome.|@3 A past state that ended.",
-    "I was having a bath when the phone {{rang}} (ring).|@4 A short action that interrupts a longer one.",
+    "My aunt {{owned}} (own) a flower shop for a decade, and then she retired.|@3 A past state that ended.",
+    "I was chopping onions when someone {{knocked}} (knock) at the window.|@4 A short action that interrupts a longer one.",
     "He opened the fridge, {{took}} (take) out the milk and poured a glass.|@1 One action after another.",
     "Columbus {{reached}} (reach) America in 1492.|@0 A finished historical date.",
     "I {{saw}} (see) your cousin at the supermarket yesterday.|@0 “yesterday” is a finished time.",
@@ -34,7 +34,7 @@
     "We {{didn't enjoy}} (not / enjoy) the concert we went to on Friday.|@0 A finished event.",
   ];
   extra['t3-form-ps-q'] = [
-    "{{Did}} you {{enjoy}} (enjoy) the party last night?|@0 “last night” is finished.",
+    "{{Did}} you {{enjoy}} (enjoy) your cousin's wedding in June?|@0 “in June” is a finished time.",
     "Where {{did}} you {{go}} (go) on holiday last year?|@0 “last year” is finished.",
     "What time {{did}} she {{get}} (get) home yesterday?|@0 “yesterday” is finished.",
     "{{Did}} they {{sell}} (sell) the car in the end?|@0 It asks about a finished action.",
@@ -47,10 +47,10 @@
 
   // ---- Past Continuous
   extra['t3-form-pc-pos'] = [
-    "At eight o'clock last night I {{was having}} (have) dinner.|@0 In progress at that exact moment.",
-    "I {{was sleeping}} (sleep) when the fire alarm went off.|@1 The longer action that was interrupted.",
+    "At eight o'clock last night my dad {{was ironing}} (iron) his shirts.|@0 In progress at that exact moment.",
+    "I {{was brushing}} (brush) my teeth when the fire alarm went off.|@1 The longer action that was interrupted.",
     "While she {{was walking}} (walk) home, she ran into an old friend.|@1 The longer action around a short one.",
-    "The sun {{was shining}} (shine) and the birds were singing when we set off.|@3 Setting the scene.",
+    "A cold wind {{was blowing}} (blow) and dogs were barking when we reached the farm.|@3 Setting the scene.",
     "While Dad was cooking, we {{were laying/laid}} (lay) the table.|@2 Two actions at the same time.",
     "This time yesterday we {{were flying}} (fly) over the Alps.|@0 “This time yesterday”: in progress then.",
     "He {{was cutting}} (cut) some bread when he hurt his finger.|@1 The longer action that was interrupted.",
@@ -74,49 +74,49 @@
     "I {{wasn't feeling}} (not / feel) very well that afternoon, so I stayed in.|@0 Over that stretch of the past.",
   ];
   extra['t3-form-pc-q'] = [
-    "What {{were}} you {{doing}} (do) at nine o'clock last night?|@0 In progress at a specific moment.",
+    "What {{were}} you {{carrying}} (carry) when I saw you outside the post office?|@1 In progress when I saw you.",
     "{{Was}} it {{snowing}} (snow) when you woke up?|@1 In progress at the moment you woke.",
-    "Why {{was}} she {{crying}} (cry) when you saw her?|@1 Already happening when you saw her.",
+    "Why {{was}} she {{laughing}} (laugh) when you walked in?|@1 Already happening when you walked in.",
     "{{Were}} they {{watching}} (watch) TV when you got in?|@1 In progress when you arrived.",
     "Who {{were}} you {{talking}} (talk) to when I passed you in the corridor?|@1 In progress when I passed.",
     "{{Were}} you {{sitting}} (sit) near the stage when the lights went out?|@1 Your position at that moment.",
     "Where {{was}} he {{going}} (go) when the accident happened?|@1 The journey that was interrupted.",
     "What {{were}} the others {{doing}} (do) while you were cleaning the kitchen?|@2 Two actions at the same time.",
-    "{{Were}} you {{waiting}} (wait) for me at half past six?|@0 In progress at a specific moment.",
+    "{{Were}} you {{queuing}} (queue) outside the stadium at half past six?|@0 In progress at a specific moment.",
   ];
 
   // ---- Used to
   extra['t3-form-ut-pos'] = [
-    "I {{used to play}} (use to / play) football every Saturday, but now I never do.|@ A past habit that has stopped.",
+    "My sister {{used to collect}} (use to / collect) stamps, but she lost interest years ago.|@ A past habit that has stopped.",
     "She {{used to be}} (use to / be) very shy, but now she loves meeting people.|@ A past state that is no longer true.",
     "There {{used to be}} (use to / be) a cinema where the bank is now.|@ A past state that is no longer true.",
-    "My grandfather {{used to smoke}} (use to / smoke), but he gave it up years ago.|@ A past habit that has stopped.",
+    "My grandfather {{used to smoke}} (use to / smoke) a pipe after every meal.|@ A past habit that has stopped.",
     "We {{used to live}} (use to / live) in a village before we moved to the city.|@ A past state that is no longer true.",
     "He {{used to have}} (use to / have) long hair when he was a student.|@ A past state that is no longer true.",
-    "I {{used to hate}} (use to / hate) olives, but now I love them.|@ A past state that is no longer true.",
+    "Tom {{used to hate}} (use to / hate) flying, but now he works as a pilot.|@ A past state that is no longer true.",
     "They {{used to go}} (use to / go) camping every August when the kids were small.|@ A repeated past habit.",
     "My mum {{used to read}} (use to / read) me a story every night.|@ A repeated past habit.",
     "This town {{used to have}} (use to / have) three factories. Now there are none.|@ A past state that is no longer true.",
     "I {{used to bite}} (use to / bite) my nails, but I've managed to stop.|@ A past habit that has stopped.",
-    "She {{used to work}} (use to / work) in a bakery before she became a teacher.|@ A past situation that has changed.",
+    "Mr Ruiz {{used to work}} (use to / work) as a sailor before he opened this café.|@ A past situation that has changed.",
     "We {{used to write}} (use to / write) letters before everyone had email.|@ A past habit that has stopped.",
     "He {{used to cycle}} (use to / cycle) to work until he bought a car.|@ A habit that ended: “until”.",
     "You {{used to like}} (use to / like) this song. Don't you like it any more?|@ A past state, maybe no longer true.",
     "Our dog {{used to sleep}} (use to / sleep) on my bed when it was a puppy.|@ A past habit.",
     "People {{used to think}} (use to / think) that the Earth was flat.|@ A past belief that is no longer held.",
     "My brother and I {{used to share}} (use to / share) a bedroom.|@ A past situation that has changed.",
-    "I {{used to get}} (use to / get) up early, but these days I sleep until nine.|@ A past habit that has stopped.",
+    "The buses here {{used to run}} (use to / run) all night, but not any more.|@ A past situation that has changed.",
     "That shop {{used to sell}} (use to / sell) records. Now it sells phones.|@ A past state that is no longer true.",
     "She {{used to swim}} (use to / swim) twice a week before she hurt her shoulder.|@ A past habit that has stopped.",
-    "We {{used to see}} (use to / see) each other every day at school.|@ A repeated past habit.",
+    "Neighbours on this street {{used to leave}} (use to / leave) their doors unlocked.|@ A past habit that has stopped.",
   ];
   extra['t3-form-ut-neg'] = [
     "I {{didn't use to like}} (not / use to / like) vegetables, but now I eat them every day.|@ After “didn't” it is “use”, without -d.",
     "She {{didn't use to wear}} (not / use to / wear) glasses.|@ After “didn't” it is “use”, without -d.",
     "We {{didn't use to have}} (not / use to / have) a garden in our old flat.|@ A past state that has changed.",
-    "He {{didn't use to cook}} (not / use to / cook), but now he makes dinner every night.|@ Something he did not do before.",
+    "Before the new bridge was built, lorries {{didn't use to cross}} (not / use to / cross) our village.|@ The situation was different before.",
     "There {{didn't use to be}} (not / use to / be) so much traffic here.|@ The situation was different before.",
-    "They {{didn't use to get}} (not / use to / get) on well, but now they are close friends.|@ A past state that has changed.",
+    "As a teenager, my cousin {{didn't use to care}} (not / use to / care) about clothes at all.|@ After “didn't” it is “use”, without -d.",
     "My dad {{didn't use to do}} (not / use to / do) any exercise before his operation.|@ A habit he did not have then.",
     "I {{didn't use to drink}} (not / use to / drink) coffee until I started this job.|@ A habit I did not have before.",
     "You {{didn't use to be}} (not / use to / be) so tidy. What has happened?|@ You were different before.",
@@ -124,11 +124,11 @@
   ];
   extra['t3-form-ut-q'] = [
     "{{Did}} you {{use to have}} (use to / have) a pet when you were little?|@ After “Did” it is “use”, without -d.",
-    "Where {{did}} she {{use to live}} (use to / live) before she moved here?|@ A past situation that has changed.",
+    "How {{did}} people {{use to wash}} (use to / wash) their clothes without machines?|@ It asks about a past habit.",
     "{{Did}} your parents {{use to read}} (use to / read) to you at bedtime?|@ It asks about a past habit.",
     "What {{did}} you {{use to do}} (use to / do) on Sundays when you were a child?|@ It asks about a past habit.",
-    "{{Did}} he {{use to be}} (use to / be) so quiet at school?|@ It asks if he was different before.",
-    "{{Did}} there {{use to be}} (use to / be) a park here?|@ It asks about a past state.",
+    "{{Did}} your teachers {{use to punish}} (use to / punish) you for arriving late?|@ It asks about a repeated past action.",
+    "{{Did}} this museum {{use to charge}} (use to / charge) for entry?|@ It asks about a past state.",
     "Who {{did}} you {{use to sit}} (use to / sit) next to in primary school?|@ It asks about a past habit.",
     "{{Did}} they {{use to visit}} (use to / visit) you often when you lived abroad?|@ It asks about a repeated past action.",
   ];
